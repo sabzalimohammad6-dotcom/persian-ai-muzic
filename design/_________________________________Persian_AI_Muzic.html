@@ -1,0 +1,654 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پخش تمام‌صفحه موسیقی با لیریکس — Persian AI Muzic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0c2d07d2a00fc68f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F0D0C',
+        'surface-container-low': '#171311',
+        'surface-container': '#1F1B19',
+        'surface-container-high': '#2B2523',
+        'on-surface': '#F9EFEB',
+        'on-surface-variant': '#B2A9A6',
+        'primary': '#B52603',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#FD5835',
+        'on-primary-accent': '#0F0D0C',
+        'cyan-accent': '#3CDDC7',
+        'on-cyan-accent': '#00201C',
+        'soft-violet': '#F8BC63',
+        'on-soft-violet': '#291800',
+        'outline': '#342F2D',
+        'outline-variant': '#272220',
+        'success': '#10B981',
+        'on-success': '#041E15',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1300',
+        'error': '#FF5449',
+        'on-error': '#2D0002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '68px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'carousel-shift': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'carousel-shift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'carousel-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Frosted Glassmorphism */
+    .glass-box {
+      background: linear-gradient(
+        135deg,
+        rgba(31, 27, 25, 0.78) 0%,
+        rgba(15, 13, 12, 0.68) 100%
+      );
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+      border: 1px solid rgba(248, 188, 99, 0.18);
+      box-shadow:
+        0 18px 44px -12px rgba(15, 13, 12, 0.72),
+        inset 0 1px 0 rgba(249, 239, 235, 0.2),
+        inset 0 -1px 0 rgba(60, 221, 199, 0.08);
+    }
+
+    /* 3D Vinyl & Cover Stage */
+    .player-art-stage {
+      perspective: 1200px;
+    }
+    .player-art-card {
+      transform: rotateY(-6deg) rotateX(3deg);
+      transform-style: preserve-3d;
+      transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 350ms ease;
+      box-shadow:
+        0 28px 60px -12px rgba(15, 13, 12, 0.9),
+        0 0 42px -10px rgba(253, 88, 53, 0.36);
+    }
+    .player-art-stage:hover .player-art-card {
+      transform: rotateY(0deg) rotateX(0deg) scale(1.02);
+      box-shadow:
+        0 34px 70px -12px rgba(15, 13, 12, 0.95),
+        0 0 52px -8px rgba(60, 221, 199, 0.35);
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-3d-disc {
+      background: repeating-radial-gradient(
+        circle at center,
+        #0F0D0C 0px,
+        #0F0D0C 3px,
+        #2B2523 4px,
+        #0F0D0C 6px
+      );
+      box-shadow: 0 0 28px rgba(248, 188, 99, 0.28), inset 0 0 16px rgba(253, 88, 53, 0.35);
+      animation: spinVinyl 6s linear infinite;
+      animation-play-state: running;
+    }
+    .is-paused .vinyl-3d-disc {
+      animation-play-state: paused;
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.22); opacity: 0.6; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 0.7s ease-in-out infinite;
+      box-shadow: 0 0 8px rgba(248, 188, 99, 0.4);
+    }
+    .is-paused .eq-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.25);
+    }
+
+    /* Lyric line transitions */
+    .lyric-line {
+      transition: transform 250ms ease-out, color 250ms ease-out, opacity 250ms ease-out, background-color 250ms ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vinyl-3d-disc, .eq-bar, .player-art-card, .lyric-line {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen overflow-x-hidden relative">
+
+  <!-- Full-Screen 3D Audio Waveform Background -->
+  <canvas id="player-bg-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none" aria-hidden="true"></canvas>
+
+  <!-- Contextual Top Bar -->
+  <header class="relative z-20 w-full border-b border-outline bg-surface/65 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../persian-homepage/PersianHomepage.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full glass-box text-on-surface font-label text-label-lg hover:border-cyan-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          <span data-design-text-token="label-lg">بازگشت به مارکت‌پلیس</span>
+        </a>
+        <div class="hidden sm:flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full glass-box text-cyan-accent font-label text-label-sm">پخش تمام‌صفحه استودیو</span>
+          <span data-design-text-token="mono-sm" class="px-3 py-1 rounded-full bg-surface-container text-soft-violet font-mono text-mono-sm border border-outline">24-bit WAV · Spatial 3D</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" id="fav-btn" onclick="toggleFavorite()" aria-label="افزودن به علاقه‌مندی‌ها" class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-box text-on-surface hover:border-primary-accent transition-colors">
+          <span id="fav-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+        </button>
+        <button type="button" onclick="addToCart()" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent hover:text-on-primary-accent transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-lg">خرید و دانلود کامل</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Full-Screen Split Player & Lyrics Stage -->
+  <main id="player-root" class="relative z-10 max-w-7xl mx-auto px-page-margin py-gutter-xl min-h-[calc(100vh-80px)] flex items-center">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+      <!-- Right Column (RTL Start): 3D Album Artwork, Vinyl, Equalizer & Transport -->
+      <section aria-label="کنترل‌های پخش و کاور سه‌بعدی" class="lg:col-span-5 flex flex-col items-center lg:items-stretch gap-gutter-lg">
+
+        <!-- 3D Album Cover + Peeking Spinning Vinyl -->
+        <div class="player-art-stage relative flex items-center justify-center py-gutter-md">
+          <!-- Peeking 3D Spinning Vinyl Disc -->
+          <div class="vinyl-3d-disc absolute left-4 sm:left-8 w-56 h-56 md:w-64 md:h-64 rounded-full border border-outline flex items-center justify-center" aria-hidden="true">
+            <div class="w-20 h-20 rounded-full bg-primary border-2 border-soft-violet flex items-center justify-center">
+              <div class="w-4 h-4 rounded-full bg-surface border border-cyan-accent"></div>
+            </div>
+          </div>
+
+          <!-- 3D Tilted Album Cover -->
+          <div class="player-art-card relative z-10 w-64 h-64 md:w-72 md:h-72 rounded-xl overflow-hidden border border-soft-violet/40 bg-surface-container">
+            <img id="fs-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrC_HTN8eQ3fInSggGqWHpxbgkltha79YwMykhvWwVE3xO4D5wowvu2hzXdaDZ_1swpbZy3DZHAxUOi6t_zoL82SzSy3sj5cM2hrKpS0YzQNOZoOef9SfVKZF00ibnfpq8fuLwgdnXhNfsejj-Wj4VKNTXLJI0U2XyvqCKK7rpRXtiZg0R5WAvlKlFKUWgr3tq4-q_iUlVmAKzPHTwzX4V2p2gbYNvA46EXgIqTSCzDLs7q6YrR50Hikmd-mPsRB" alt="کاور آلبوم آخرین قرار" class="w-full h-full object-cover" data-stitch-original-src="beb3ea044a6fcf06===../../images/album_akharin_gharar.jpg">
+          </div>
+        </div>
+
+        <!-- Track Info & Telemetry -->
+        <div class="flex flex-col gap-gutter-xs text-center lg:text-right">
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-gutter-sm">
+            <span id="fs-category" data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-surface-container border border-cyan-accent/40 text-cyan-accent font-label text-label-sm">سینمایی عاشقانه</span>
+            <span id="fs-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">۹۲ BPM · D Minor</span>
+          </div>
+          <h1 id="fs-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface mt-1">آخرین قرار</h1>
+          <p id="fs-artist" data-design-text-token="body-lg" class="font-body text-body-lg text-soft-violet">آرمان نوا · هوش مصنوعی استودیویی</p>
+        </div>
+
+        <!-- 16-Bar Live Harmonic Equalizer -->
+        <div class="glass-box rounded-lg px-gutter-md py-3 flex items-end justify-between gap-1 h-14" aria-hidden="true">
+          <span class="eq-bar flex-1 h-5 rounded-full bg-cyan-accent" style="animation-delay: 0ms;"></span>
+          <span class="eq-bar flex-1 h-8 rounded-full bg-primary-accent" style="animation-delay: 90ms;"></span>
+          <span class="eq-bar flex-1 h-6 rounded-full bg-soft-violet" style="animation-delay: 180ms;"></span>
+          <span class="eq-bar flex-1 h-9 rounded-full bg-cyan-accent" style="animation-delay: 60ms;"></span>
+          <span class="eq-bar flex-1 h-7 rounded-full bg-primary-accent" style="animation-delay: 240ms;"></span>
+          <span class="eq-bar flex-1 h-10 rounded-full bg-soft-violet" style="animation-delay: 130ms;"></span>
+          <span class="eq-bar flex-1 h-6 rounded-full bg-cyan-accent" style="animation-delay: 300ms;"></span>
+          <span class="eq-bar flex-1 h-8 rounded-full bg-primary-accent" style="animation-delay: 40ms;"></span>
+          <span class="eq-bar flex-1 h-9 rounded-full bg-soft-violet" style="animation-delay: 210ms;"></span>
+          <span class="eq-bar flex-1 h-5 rounded-full bg-cyan-accent" style="animation-delay: 150ms;"></span>
+          <span class="eq-bar flex-1 h-8 rounded-full bg-primary-accent" style="animation-delay: 270ms;"></span>
+          <span class="eq-bar flex-1 h-7 rounded-full bg-soft-violet" style="animation-delay: 110ms;"></span>
+          <span class="eq-bar flex-1 h-9 rounded-full bg-cyan-accent" style="animation-delay: 200ms;"></span>
+          <span class="eq-bar flex-1 h-6 rounded-full bg-primary-accent" style="animation-delay: 80ms;"></span>
+          <span class="eq-bar flex-1 h-8 rounded-full bg-soft-violet" style="animation-delay: 290ms;"></span>
+          <span class="eq-bar flex-1 h-5 rounded-full bg-cyan-accent" style="animation-delay: 170ms;"></span>
+        </div>
+
+        <!-- Scrubbing Progress & Transport Controls -->
+        <div class="glass-box rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div id="progress-rail" onclick="seekTrack(event)" class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden cursor-pointer" role="slider" aria-label="نوار پیشرفت پخش" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34">
+              <div id="progress-fill" class="w-1/3 h-full rounded-full bg-cyan-accent transition-all duration-state-change"></div>
+            </div>
+            <div class="flex items-center justify-between text-on-surface-variant">
+              <span id="fs-elapsed" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">۰۱:۱۲</span>
+              <span id="fs-duration" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">۰۳:۴۲</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md">
+            <button type="button" aria-label="پخش تصادفی" class="text-on-surface-variant hover:text-cyan-accent transition-colors">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shuffle</span>
+            </button>
+
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" onclick="prevTrack()" aria-label="قطعه قبلی" class="w-11 h-11 rounded-full bg-surface-container-high border border-outline text-on-surface flex items-center justify-center hover:border-cyan-accent hover:text-cyan-accent transition-colors">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">skip_next</span>
+              </button>
+              <button type="button" id="fs-play-btn" onclick="togglePlay()" aria-label="پخش یا توقف" class="w-14 h-14 rounded-full bg-primary text-on-primary border border-soft-violet/40 flex items-center justify-center hover:bg-primary-accent hover:text-on-primary-accent hover:scale-105 transition-transform duration-state-change">
+                <span id="fs-play-icon" class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+              </button>
+              <button type="button" onclick="nextTrack()" aria-label="قطعه بعدی" class="w-11 h-11 rounded-full bg-surface-container-high border border-outline text-on-surface flex items-center justify-center hover:border-cyan-accent hover:text-cyan-accent transition-colors">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">skip_previous</span>
+              </button>
+            </div>
+
+            <button type="button" aria-label="تکرار قطعه" class="text-on-surface-variant hover:text-soft-violet transition-colors">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">repeat</span>
+            </button>
+          </div>
+
+          <!-- Volume & Price Row -->
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">volume_up</span>
+              <div class="w-24 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                <div class="w-3/4 h-full rounded-full bg-soft-violet"></div>
+              </div>
+            </div>
+            <span id="fs-price" data-design-text-token="title-md" class="font-title text-title-md text-soft-violet">۲۸۰,۰۰۰ تومان</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Left Column (RTL End): Synced Persian Lyrics & Up-Next Queue -->
+      <section aria-label="متن و لیریکس هماهنگ‌شده" class="lg:col-span-7">
+        <div class="glass-box rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <!-- Panel Header & Mode Switcher -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-cyan-accent" aria-hidden="true">lyrics</span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">متن و لیریکس هماهنگ‌شده</h2>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">روی هر خط کلیک کنید تا به آن لحظه از قطعه بروید</span>
+              </div>
+            </div>
+
+            <div class="flex items-center rounded-full bg-surface-container-low border border-outline p-1" role="tablist" aria-label="حالت نمایش">
+              <button type="button" id="tab-lyrics" onclick="switchTab(&#39;lyrics&#39;)" role="tab" aria-selected="true" class="px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors">لیریکس زنده</button>
+              <button type="button" id="tab-queue" onclick="switchTab(&#39;queue&#39;)" role="tab" aria-selected="false" class="px-gutter-md py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors">صف پخش بعدی</button>
+            </div>
+          </div>
+
+          <!-- Lyrics Panel -->
+          <div id="panel-lyrics" class="flex flex-col gap-gutter-sm py-gutter-sm" role="tabpanel" aria-labelledby="tab-lyrics">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Queue Panel (Hidden by default) -->
+          <div id="panel-queue" class="hidden flex-col gap-gutter-sm py-gutter-sm" role="tabpanel" aria-labelledby="tab-queue">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Track Quick-Switcher Footer -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">نسخه کامل بدون واترمارک صوتی با مجوز تجاری</span>
+            <span id="cart-feedback" data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent">آماده افزودن به سبد خرید</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script data-stitch-original-script="beb3ea044a6fcf06===../../images/album_akharin_gharar.jpg|||c469f37457deb002===../../images/album_shahre_ayandeh.jpg|||1b7fb389a30e3fd6===../../images/album_ta_binahayat.jpg|||f5462b664f5798e5===../../images/album_shabhaye_biseda.jpg">
+    const tracks = [
+      {
+        title: "آخرین قرار",
+        artist: "آرمان نوا · هوش مصنوعی استودیویی",
+        category: "سینمایی عاشقانه",
+        meta: "۹۲ BPM · D Minor",
+        duration: "۰۳:۴۲",
+        price: "۲۸۰,۰۰۰ تومان",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrC_HTN8eQ3fInSggGqWHpxbgkltha79YwMykhvWwVE3xO4D5wowvu2hzXdaDZ_1swpbZy3DZHAxUOi6t_zoL82SzSy3sj5cM2hrKpS0YzQNOZoOef9SfVKZF00ibnfpq8fuLwgdnXhNfsejj-Wj4VKNTXLJI0U2XyvqCKK7rpRXtiZg0R5WAvlKlFKUWgr3tq4-q_iUlVmAKzPHTwzX4V2p2gbYNvA46EXgIqTSCzDLs7q6YrR50Hikmd-mPsRB",
+        lyrics: [
+          { time: "۰۰:۱۸", text: "در سکوت شبِ بی‌انتها، صدای باران بر شیشه می‌نشیند" },
+          { time: "۰۰:۴۲", text: "هر نتِ پیانو یادآورِ آخرین قرارِ زیر نورِ ماه است" },
+          { time: "۰۱:۱۲", text: "فراتر از مرزهای زمان، امواجِ صدا تو را دوباره می‌خوانند" },
+          { time: "۰۱:۴۵", text: "در میانِ ابرهای طلایی، خاطره‌ها آرام جان می‌گیرند" },
+          { time: "۰۲:۱۸", text: "این ملودی پایانی ندارد، تا ابد در فضای سه‌بعدی می‌چرخد" },
+          { time: "۰۲:۵۴", text: "بگذار موسیقی سخن بگوید، جایی که واژه‌ها کم می‌آورند" }
+        ]
+      },
+      {
+        title: "شهر آینده",
+        artist: "کیان راد · سینت‌ویو و سایبرپانک",
+        category: "الکترونیک آینده‌نگر",
+        meta: "۱۲۸ BPM · F# Minor",
+        duration: "۰۴:۱۵",
+        price: "۳۵۰,۰۰۰ تومان",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrDJipk2oxFIfyOLYwlfqbjofLH5_RJy95Q8kFLoyjKFJ0Tlh7Iq8f_eR3n3g-CMEhQ1lJh5iQcqrUQPP256kSmPNrqdrihpvjuLKQgTvPUMBXPG0BznxXN0dBQwhy-eDu_qZLVPMy_tsrZn3QLN19OM_j2hqa9eYA1AfdDUanVFYefbmABsiibsbwvEM_NOyrjbOPR5EdSj_Xf1lCfOeJ42RH585gL33EWh4u3Y7lFEXrvx7M5SVpJbEKyfN_Gh",
+        lyrics: [
+          { time: "۰۰:۲۴", text: "چراغ‌های نئون در خیابان‌های خیسِ کلان‌شهر می‌درخشند" },
+          { time: "۰۰:۵۸", text: "ضربانِ بیس هم‌قدم با نبضِ ماشین‌های هوشمند می‌تپد" },
+          { time: "۰۱:۳۰", text: "از میانِ برج‌های شیشه‌ای، موجِ فرکانسِ نو برمی‌خیزد" },
+          { time: "۰۲:۱۰", text: "ما معمارانِ فرداییم، در جهانِ بی‌مرزِ صوت و تصویر" },
+          { time: "۰۳:۰۵", text: "تا طلوعِ دیجیتال، ریتمِ شهر هرگز متوقف نمی‌شود" }
+        ]
+      },
+      {
+        title: "تا بی‌نهایت",
+        artist: "سارا کیانی · ارکسترال و عروسی",
+        category: "عاشقانه و رویایی",
+        meta: "۸۶ BPM · C Major",
+        duration: "۰۳:۵۸",
+        price: "۴۲۰,۰۰۰ تومان",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrDpMcODhKNj1mb5XDJ2EvuV7f7Qc_4ZJAqbKUHNkE6fnn4jn4dmdLtZRV4dld0C5k5kLELEnQHfX0YqiqoylOi1wvDdVZNCS6VqTJou6f7ZUnZfYLMUXqk8Q_NvlN2ShR-IU5cs2f4IrHv8zA7JZcmJWuzZyQAntFi9nNU59sMq6RWnUZJTpjgGnVZeitV3CHF2zM5NGLAzLrNjuYBxtD3t-mmi_CjHsEmyYax8wTjFZqzhN07OoSLW7spo",
+        lyrics: [
+          { time: "۰۰:۲۰", text: "لحظه‌ای که تمامِ نورها بر یک نقطه متمرکز می‌شوند" },
+          { time: "۰۰:۵۲", text: "عطرِ گل‌های سفید با صدای ویولن در هوا می‌پیچد" },
+          { time: "۰۱:۲۶", text: "دست در دستِ هم، گام در جاده‌ی روشنِ فردا می‌گذاریم" },
+          { time: "۰۲:۰۴", text: "تا بی‌نهایتِ عشق، این آهنگِ جاودانه همراهِ ماست" },
+          { time: "۰۲:۴۸", text: "لبخندِ تو زیباترین ملودیِ ساخته‌شده در جهان است" }
+        ]
+      },
+      {
+        title: "شب‌های بی‌صدا",
+        artist: "سارا کیانی · امبینت و مدیتیشن",
+        category: "آرامش‌بخش و بی‌کلام",
+        meta: "۷۲ BPM · A Minor",
+        duration: "۰۴:۲۶",
+        price: "۲۴۰,۰۰۰ تومان",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrDAcZtDumE6aF_rMhXMSg54nQ1_M83vb3nABErVYjmc7YiZXjnIxcRsknuffvEnGQe9-HKhYjhQ96oBUIVMI9xRYyTqTPfyB2OFljnZhWmnJmFBLn7fW4VUeU0-V16gdyhhTdMckAJ18XiU_DQUAGcmdSmXe9wZvFw69hK-AwYY2N7ggAg1N_EkXp7py5NYNWzUrrB-R3sE1xts_lwaye-l5ZDTdB9j_ZeSzEAricSF0zyJY9wW2LZCtbRzwlH2_w",
+        lyrics: [
+          { time: "۰۰:۳۰", text: "[مقدمه آرام امبینت و پیانوی مینیمال]" },
+          { time: "۰۱:۰۵", text: "نفس بکش و هیاهوی روز را به امواجِ آرامِ شب بسپار" },
+          { time: "۰۱:۵۰", text: "در ژرفای سکوت، ذهن دوباره تعادلِ خود را پیدا می‌کند" },
+          { time: "۰۲:۴۰", text: "ستاره‌ها آهسته بر سطحِ آبِ آرام انعکاس می‌یابند" },
+          { time: "۰۳:۳۵", text: "[فرودِ ملایم آکوردهای فضایی تا پایان قطعه]" }
+        ]
+      }
+    ];
+
+    let currentTrackIdx = 0;
+    let activeLyricIdx = 2;
+    let isPlaying = true;
+    let isFav = false;
+    let cartItems = 2;
+
+    const rootEl = document.getElementById("player-root");
+    const lyricsPanel = document.getElementById("panel-lyrics");
+    const queuePanel = document.getElementById("panel-queue");
+
+    function renderTrack() {
+      const t = tracks[currentTrackIdx];
+      document.getElementById("fs-cover").src = t.cover;
+      document.getElementById("fs-cover").alt = "کاور " + t.title;
+      document.getElementById("fs-title").textContent = t.title;
+      document.getElementById("fs-artist").textContent = t.artist;
+      document.getElementById("fs-category").textContent = t.category;
+      document.getElementById("fs-meta").textContent = t.meta;
+      document.getElementById("fs-duration").textContent = t.duration;
+      document.getElementById("fs-price").textContent = t.price;
+      renderLyrics();
+      renderQueue();
+    }
+
+    function renderLyrics() {
+      const t = tracks[currentTrackIdx];
+      lyricsPanel.innerHTML = "";
+      t.lyrics.forEach((line, idx) => {
+        const isActive = idx === activeLyricIdx;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isActive
+          ? "lyric-line w-full text-right rounded-lg bg-primary/20 border-r-2 border-cyan-accent px-gutter-lg py-3.5 flex items-baseline justify-between gap-gutter-md"
+          : "lyric-line w-full text-right rounded-lg px-gutter-lg py-2.5 flex items-baseline justify-between gap-gutter-md hover:bg-surface-container-high/40";
+
+        btn.innerHTML = `
+          <span class="${isActive ? 'font-headline text-headline-md text-on-surface' : 'font-body text-body-lg text-on-surface-variant'}">${line.text}</span>
+          <span class="font-mono text-mono-sm ${isActive ? 'text-cyan-accent' : 'text-on-surface-variant'} shrink-0 tabular-nums">${line.time}</span>
+        `;
+        btn.addEventListener("click", () => {
+          activeLyricIdx = idx;
+          document.getElementById("fs-elapsed").textContent = line.time;
+          const pct = Math.round(((idx + 1) / t.lyrics.length) * 85 + 10);
+          document.getElementById("progress-fill").style.width = `${pct}%`;
+          renderLyrics();
+        });
+        lyricsPanel.appendChild(btn);
+      });
+    }
+
+    function renderQueue() {
+      queuePanel.innerHTML = "";
+      tracks.forEach((t, idx) => {
+        const isCurrent = idx === currentTrackIdx;
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = isCurrent
+          ? "w-full rounded-lg bg-primary/20 border border-cyan-accent/50 p-gutter-md flex items-center justify-between gap-gutter-md text-right"
+          : "w-full rounded-lg bg-surface-container/40 border border-outline p-gutter-md flex items-center justify-between gap-gutter-md text-right hover:border-soft-violet transition-colors";
+
+        row.innerHTML = `
+          <div class="flex items-center gap-gutter-md">
+            <img src="${t.cover}" alt="${t.title}" class="w-12 h-12 rounded-md object-cover shrink-0">
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-on-surface">${t.title}</span>
+              <span class="font-label text-label-sm text-on-surface-variant">${t.artist}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <span class="font-mono text-mono-sm text-cyan-accent tabular-nums">${t.duration}</span>
+            <span class="material-symbols-outlined text-title-md ${isCurrent ? 'text-cyan-accent' : 'text-on-surface-variant'}" aria-hidden="true">${isCurrent ? 'graphic_eq' : 'play_arrow'}</span>
+          </div>
+        `;
+        row.addEventListener("click", () => {
+          currentTrackIdx = idx;
+          activeLyricIdx = 0;
+          isPlaying = true;
+          updatePlayState();
+          renderTrack();
+        });
+        queuePanel.appendChild(row);
+      });
+    }
+
+    function switchTab(tab) {
+      const isLyrics = tab === "lyrics";
+      document.getElementById("tab-lyrics").className = isLyrics
+        ? "px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors"
+        : "px-gutter-md py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors";
+      document.getElementById("tab-queue").className = !isLyrics
+        ? "px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors"
+        : "px-gutter-md py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors";
+      lyricsPanel.classList.toggle("hidden", !isLyrics);
+      lyricsPanel.classList.toggle("flex", isLyrics);
+      queuePanel.classList.toggle("hidden", isLyrics);
+      queuePanel.classList.toggle("flex", !isLyrics);
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      updatePlayState();
+    }
+
+    function updatePlayState() {
+      document.getElementById("fs-play-icon").textContent = isPlaying ? "pause" : "play_arrow";
+      rootEl.classList.toggle("is-paused", !isPlaying);
+    }
+
+    function prevTrack() {
+      currentTrackIdx = (currentTrackIdx - 1 + tracks.length) % tracks.length;
+      activeLyricIdx = 0;
+      isPlaying = true;
+      updatePlayState();
+      renderTrack();
+    }
+
+    function nextTrack() {
+      currentTrackIdx = (currentTrackIdx + 1) % tracks.length;
+      activeLyricIdx = 0;
+      isPlaying = true;
+      updatePlayState();
+      renderTrack();
+    }
+
+    function toggleFavorite() {
+      isFav = !isFav;
+      const icon = document.getElementById("fav-icon");
+      icon.textContent = isFav ? "favorite" : "favorite_border";
+      icon.classList.toggle("text-primary-accent", isFav);
+    }
+
+    function addToCart() {
+      cartItems += 1;
+      document.getElementById("cart-feedback").textContent = `«${tracks[currentTrackIdx].title}» به سبد خرید اضافه شد (${cartItems.toLocaleString("fa-IR")})`;
+    }
+
+    function seekTrack(e) {
+      const rail = document.getElementById("progress-rail");
+      const rect = rail.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (rect.right - e.clientX) / rect.width));
+      document.getElementById("progress-fill").style.width = `${Math.round(ratio * 100)}%`;
+      const t = tracks[currentTrackIdx];
+      activeLyricIdx = Math.min(t.lyrics.length - 1, Math.floor(ratio * t.lyrics.length));
+      document.getElementById("fs-elapsed").textContent = t.lyrics[activeLyricIdx].time;
+      renderLyrics();
+    }
+
+    renderTrack();
+
+    // Subtle 3D Spatial Audio Waveform Background
+    (function initBgVisualizer() {
+      if (typeof THREE === "undefined") return;
+      try {
+        const canvas = document.getElementById("player-bg-canvas");
+        if (!canvas) return;
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0F0D0C, 0.06);
+        const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 10);
+
+        const waveConfigs = [
+          { color: 0x3CDDC7, y: 1.4, z: -2.0, amp: 0.75, freq: 1.2, speed: 1.4, opacity: 0.52 },
+          { color: 0xFD5835, y: 0.0, z: -3.5, amp: 1.0, freq: 0.95, speed: 1.1, opacity: 0.48 },
+          { color: 0xF8BC63, y: -1.5, z: -5.0, amp: 0.7, freq: 1.4, speed: 1.6, opacity: 0.42 }
+        ];
+        const pts = 100;
+        const waves = waveConfigs.map((cfg) => {
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pts * 3), 3));
+          const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: cfg.opacity }));
+          line.position.set(0, cfg.y, cfg.z);
+          scene.add(line);
+          return { geo, cfg };
+        });
+
+        const pCount = 260;
+        const pGeo = new THREE.BufferGeometry();
+        const pArr = new Float32Array(pCount * 3);
+        for (let i = 0; i < pCount * 3; i += 3) {
+          pArr[i] = (Math.random() - 0.5) * 24;
+          pArr[i + 1] = (Math.random() - 0.5) * 16;
+          pArr[i + 2] = (Math.random() - 0.5) * 14 - 2;
+        }
+        pGeo.setAttribute("position", new THREE.BufferAttribute(pArr, 3));
+        const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xF8BC63, size: 0.06, transparent: true, opacity: 0.55 }));
+        scene.add(particles);
+
+        window.addEventListener("resize", () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+          const speedMult = isPlaying ? 1 : 0.25;
+          waves.forEach(({ geo, cfg }) => {
+            const attr = geo.attributes.position;
+            for (let i = 0; i < pts; i++) {
+              const x = (i / pts - 0.5) * 22;
+              const y = Math.sin(x * cfg.freq + t * cfg.speed * speedMult) * cfg.amp * Math.cos(x * 0.25);
+              const z = Math.cos(x * 0.8 - t * 0.8 * speedMult) * 0.5;
+              attr.setXYZ(i, x, y, z);
+            }
+            attr.needsUpdate = true;
+          });
+          particles.rotation.y = t * 0.015;
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

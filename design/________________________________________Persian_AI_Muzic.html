@@ -1,0 +1,639 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جستجوی پیشرفته و فیلتر سبک‌های موسیقی — Persian AI Muzic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0c2d07d2a00fc68f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F0D0C',
+        'surface-container-low': '#171311',
+        'surface-container': '#1F1B19',
+        'surface-container-high': '#2B2523',
+        'on-surface': '#F9EFEB',
+        'on-surface-variant': '#B2A9A6',
+        'primary': '#B52603',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#FD5835',
+        'on-primary-accent': '#0F0D0C',
+        'cyan-accent': '#3CDDC7',
+        'on-cyan-accent': '#00201C',
+        'soft-violet': '#F8BC63',
+        'on-soft-violet': '#291800',
+        'outline': '#342F2D',
+        'outline-variant': '#272220',
+        'success': '#10B981',
+        'on-success': '#041E15',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1300',
+        'error': '#FF5449',
+        'on-error': '#2D0002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '68px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'carousel-shift': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'carousel-shift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'carousel-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .glass-box {
+      background: linear-gradient(
+        135deg,
+        rgba(31, 27, 25, 0.78) 0%,
+        rgba(15, 13, 12, 0.68) 100%
+      );
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid rgba(248, 188, 99, 0.18);
+      box-shadow:
+        0 14px 36px -10px rgba(15, 13, 12, 0.68),
+        inset 0 1px 0 rgba(249, 239, 235, 0.2),
+        inset 0 -1px 0 rgba(60, 221, 199, 0.08);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .glass-box-interactive:hover {
+      border-color: rgba(248, 188, 99, 0.45);
+      box-shadow:
+        0 18px 42px -10px rgba(15, 13, 12, 0.78),
+        0 0 24px -6px rgba(253, 88, 53, 0.25),
+        inset 0 1px 0 rgba(249, 239, 235, 0.26);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glass-box { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen overflow-x-hidden relative">
+
+  <!-- 3D Spatial Waveform Background -->
+  <canvas id="search-bg-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none" aria-hidden="true"></canvas>
+
+  <!-- A. Sticky Glass Header (Shell Parity with PersianHomepage) -->
+  <header class="sticky top-0 z-40 w-full bg-surface/80 backdrop-blur-md border-b border-outline">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-xl min-w-0">
+        <a href="../persian-homepage/PersianHomepage.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent rounded-md">
+          <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">graphic_eq</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-none">Persian AI Muzic</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent mt-1">موسیقی فراتر از تصور</span>
+          </div>
+        </a>
+
+        <nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../persian-homepage/PersianHomepage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">صفحه اصلی</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-cyan-accent transition-colors duration-state-change" aria-current="page">کتابخانه موسیقی</a>
+          <a href="../persian-homepage/PersianHomepage.html#categories" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">دسته‌بندی‌ها</a>
+          <a href="../persian-homepage/PersianHomepage.html#carousel" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">آلبوم‌های هوش مصنوعی</a>
+          <a href="../persian-homepage/PersianHomepage.html#creators" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">خالقان اثر</a>
+          <a href="../custom-order/CustomOrder.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-violet hover:text-cyan-accent transition-colors duration-state-change">سفارش موسیقی اختصاصی</a>
+          <a href="#footer" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">درباره ما</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <div class="flex items-center rounded-full glass-box border border-outline p-1" role="group" aria-label="تغییر زبان">
+          <button type="button" class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm">FA</button>
+          <button type="button" class="px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">EN</button>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="جستجو" class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-box border border-cyan-accent text-cyan-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="علاقه‌مندی‌ها" class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-box border border-outline text-on-surface hover:border-primary-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+        </button>
+
+        <button type="button" aria-label="سبد خرید" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full glass-box border border-outline text-on-surface hover:border-cyan-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span id="cart-badge" data-design-text-token="mono-sm" class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-cyan-accent text-on-cyan-accent font-mono text-mono-sm flex items-center justify-center">۲</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="حساب کاربری" class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-box border border-outline text-on-surface hover:border-soft-violet transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+
+    <!-- Search Header & AI Smart Query Bar -->
+    <section aria-label="جستجوی هوشمند موسیقی" class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent">موتور جستجوی هوشمند کتابخانه</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">جستجوی پیشرفته و فیلتر سبک‌های موسیقی</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose">
+          قطعه ایده‌آل خود را بر اساس سبک، حس‌وحال، سرعت ریتم (BPM)، فرمت فایل یا کاربرد پروژه پیدا کنید.
+        </p>
+      </div>
+
+      <!-- Search Input Box -->
+      <div class="glass-box rounded-xl p-gutter-md flex flex-col md:flex-row items-stretch md:items-center gap-gutter-md">
+        <div class="relative flex-1 flex items-center">
+          <span class="material-symbols-outlined text-title-lg text-cyan-accent absolute right-4 pointer-events-none" aria-hidden="true">search</span>
+          <input id="search-input" type="search" oninput="applyFilters()" placeholder="جستجو بر اساس نام قطعه، هنرمند، سبک یا حس‌وحال (مثلاً: سینمایی، سایبرپانک، عروسی)..." aria-label="عبارت جستجو" class="w-full rounded-full bg-surface-container-low border border-outline pr-12 pl-gutter-lg py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-cyan-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-xs shrink-0">
+          <button type="button" onclick="quickSearch(&#39;سینمایی&#39;)" class="px-3 py-2 rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-sm hover:border-cyan-accent transition-colors">سینمایی</button>
+          <button type="button" onclick="quickSearch(&#39;سایبرپانک&#39;)" class="px-3 py-2 rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-sm hover:border-cyan-accent transition-colors">سایبرپانک</button>
+          <button type="button" onclick="quickSearch(&#39;عروسی&#39;)" class="px-3 py-2 rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-sm hover:border-cyan-accent transition-colors">عروسی</button>
+          <button type="button" onclick="quickSearch(&#39;آرامش‌بخش&#39;)" class="px-3 py-2 rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-sm hover:border-cyan-accent transition-colors">آرامش‌بخش</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Column Filters + Results Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Sidebar Filters -->
+      <aside aria-label="فیلترهای پیشرفته" class="lg:col-span-3 glass-box rounded-xl p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-soft-violet" aria-hidden="true">tune</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">فیلترهای دقیق</h2>
+          </div>
+          <button type="button" onclick="resetFilters()" class="font-label text-label-sm text-cyan-accent hover:underline">پاک کردن</button>
+        </div>
+
+        <!-- Genre Filter -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">سبک موسیقی</span>
+          <div class="flex flex-col gap-gutter-xs" id="genre-filters">
+            <button type="button" data-genre="all" onclick="setGenre(&#39;all&#39;)" class="genre-btn w-full text-right px-gutter-md py-2 rounded-lg bg-primary text-on-primary font-label text-label-sm flex items-center justify-between">
+              <span>همه سبک‌ها</span>
+              <span class="font-mono text-mono-sm">۶</span>
+            </button>
+            <button type="button" data-genre="سینمایی" onclick="setGenre(&#39;سینمایی&#39;)" class="genre-btn w-full text-right px-gutter-md py-2 rounded-lg bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm flex items-center justify-between">
+              <span>سینمایی و ارکسترال</span>
+              <span class="font-mono text-mono-sm">۲</span>
+            </button>
+            <button type="button" data-genre="الکترونیک" onclick="setGenre(&#39;الکترونیک&#39;)" class="genre-btn w-full text-right px-gutter-md py-2 rounded-lg bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm flex items-center justify-between">
+              <span>الکترونیک و سایبرپانک</span>
+              <span class="font-mono text-mono-sm">۲</span>
+            </button>
+            <button type="button" data-genre="ترنس" onclick="setGenre(&#39;ترنس&#39;)" class="genre-btn w-full text-right px-gutter-md py-2 rounded-lg bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm flex items-center justify-between">
+              <span>ترنس و تکنو</span>
+              <span class="font-mono text-mono-sm">۱</span>
+            </button>
+            <button type="button" data-genre="بی‌کلام" onclick="setGenre(&#39;بی‌کلام&#39;)" class="genre-btn w-full text-right px-gutter-md py-2 rounded-lg bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm flex items-center justify-between">
+              <span>آرامش‌بخش و بی‌کلام</span>
+              <span class="font-mono text-mono-sm">۱</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mood Filter -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">حس‌وحال (Mood)</span>
+          <div class="flex flex-wrap gap-gutter-xs" id="mood-filters">
+            <button type="button" data-mood="all" onclick="setMood(&#39;all&#39;)" class="mood-btn px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">همه</button>
+            <button type="button" data-mood="عاشقانه" onclick="setMood(&#39;عاشقانه&#39;)" class="mood-btn px-3 py-1.5 rounded-full bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">عاشقانه</button>
+            <button type="button" data-mood="حماسی" onclick="setMood(&#39;حماسی&#39;)" class="mood-btn px-3 py-1.5 rounded-full bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">حماسی</button>
+            <button type="button" data-mood="انرژیک" onclick="setMood(&#39;انرژیک&#39;)" class="mood-btn px-3 py-1.5 rounded-full bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">انرژیک</button>
+            <button type="button" data-mood="آرام" onclick="setMood(&#39;آرام&#39;)" class="mood-btn px-3 py-1.5 rounded-full bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">آرام</button>
+          </div>
+        </div>
+
+        <!-- BPM Tempo Filter -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">سرعت ریتم (BPM)</span>
+          <div class="flex flex-col gap-gutter-xs" id="bpm-filters">
+            <button type="button" data-bpm="all" onclick="setBpm(&#39;all&#39;)" class="bpm-btn w-full text-right px-gutter-md py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-sm">همه سرعت‌ها</button>
+            <button type="button" data-bpm="slow" onclick="setBpm(&#39;slow&#39;)" class="bpm-btn w-full text-right px-gutter-md py-1.5 rounded-lg bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">آرام (۶۰ تا ۹۰ BPM)</button>
+            <button type="button" data-bpm="mid" onclick="setBpm(&#39;mid&#39;)" class="bpm-btn w-full text-right px-gutter-md py-1.5 rounded-lg bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">متوسط (۹۱ تا ۱۲۰ BPM)</button>
+            <button type="button" data-bpm="fast" onclick="setBpm(&#39;fast&#39;)" class="bpm-btn w-full text-right px-gutter-md py-1.5 rounded-lg bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">تند و پرانرژی (۱۲۰+ BPM)</button>
+          </div>
+        </div>
+
+        <!-- Audio Format Filter -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">کیفیت و فرمت فایل</span>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span class="px-3 py-1 rounded-full bg-surface-container-high border border-cyan-accent/40 text-cyan-accent font-mono text-mono-sm">WAV 24-bit</span>
+            <span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">Stems</span>
+            <span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">MP3 320</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Results Column -->
+      <section aria-label="نتایج جستجوی موسیقی" class="lg:col-span-9 flex flex-col gap-gutter-md">
+        <!-- Results Toolbar -->
+        <div class="glass-box rounded-xl px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="results-count" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">۶ قطعه یافت شد</span>
+            <span id="active-filter-label" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-surface-container-high text-cyan-accent font-label text-label-sm">همه سبک‌ها</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <label for="sort-select" class="font-label text-label-sm text-on-surface-variant">مرتب‌سازی:</label>
+            <select id="sort-select" onchange="applyFilters()" class="rounded-full bg-surface-container-low border border-outline px-gutter-md py-1.5 text-label-sm font-label text-on-surface focus:border-cyan-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+              <option value="popular">محبوب‌ترین</option>
+              <option value="price-asc">ارزان‌ترین</option>
+              <option value="price-desc">گران‌ترین</option>
+              <option value="bpm-desc">بیشترین BPM</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Results List -->
+        <div id="results-list" class="flex flex-col gap-gutter-sm">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- N. Footer (Shell Parity with PersianHomepage) -->
+  <footer id="footer" class="relative z-10 bg-surface/65 backdrop-blur-md border-t border-outline py-section mt-section">
+    <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Persian AI Muzic</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          مارکت‌پلیس تخصصی کشف، خرید و سفارش موسیقی‌های ساخته‌شده با هوش مصنوعی با مجوز رسمی تجاری.
+        </p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-2">دسترسی سریع</h3>
+        <a href="../persian-homepage/PersianHomepage.html#carousel" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">آلبوم‌های برگزیده</a>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">کتابخانه موسیقی</a>
+        <a href="../persian-homepage/PersianHomepage.html#custom-order" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">سفارش اختصاصی</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-2">راهنما و پشتیبانی</h3>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">راهنمای خرید و دانلود</a>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">شرایط و مجوزهای استفاده</a>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">حریم خصوصی</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-2">ارتباط با ما</h3>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">hello@persianaimuzic.ir</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-2">© ۱۴۰۵ Persian AI Muzic. تمامی حقوق محفوظ است.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="beb3ea044a6fcf06===../../images/album_akharin_gharar.jpg|||c469f37457deb002===../../images/album_shahre_ayandeh.jpg|||1b7fb389a30e3fd6===../../images/album_ta_binahayat.jpg|||a396e5de62e5c696===../../images/album_masire_nashenakhteh.jpg|||f5462b664f5798e5===../../images/album_shabhaye_biseda.jpg|||79b7ea2b1ba14e29===../../images/hero_3d_music_world.jpg">
+    const catalog = [
+      {
+        title: "آخرین قرار",
+        artist: "آرمان نوا",
+        genre: "سینمایی",
+        genreLabel: "سینمایی عاشقانه",
+        mood: "عاشقانه",
+        bpm: 92,
+        duration: "۰۳:۴۲",
+        format: "WAV + MP3",
+        price: 280000,
+        priceLabel: "۲۸۰,۰۰۰ تومان",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrC_HTN8eQ3fInSggGqWHpxbgkltha79YwMykhvWwVE3xO4D5wowvu2hzXdaDZ_1swpbZy3DZHAxUOi6t_zoL82SzSy3sj5cM2hrKpS0YzQNOZoOef9SfVKZF00ibnfpq8fuLwgdnXhNfsejj-Wj4VKNTXLJI0U2XyvqCKK7rpRXtiZg0R5WAvlKlFKUWgr3tq4-q_iUlVmAKzPHTwzX4V2p2gbYNvA46EXgIqTSCzDLs7q6YrR50Hikmd-mPsRB",
+        popular: 98
+      },
+      {
+        title: "شهر آینده",
+        artist: "کیان راد",
+        genre: "الکترونیک",
+        genreLabel: "سایبرپانک الکترونیک",
+        mood: "انرژیک",
+        bpm: 128,
+        duration: "۰۴:۱۵",
+        format: "WAV + Stems",
+        price: 350000,
+        priceLabel: "۳۵۰,۰۰۰ تومان",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrDJipk2oxFIfyOLYwlfqbjofLH5_RJy95Q8kFLoyjKFJ0Tlh7Iq8f_eR3n3g-CMEhQ1lJh5iQcqrUQPP256kSmPNrqdrihpvjuLKQgTvPUMBXPG0BznxXN0dBQwhy-eDu_qZLVPMy_tsrZn3QLN19OM_j2hqa9eYA1AfdDUanVFYefbmABsiibsbwvEM_NOyrjbOPR5EdSj_Xf1lCfOeJ42RH585gL33EWh4u3Y7lFEXrvx7M5SVpJbEKyfN_Gh",
+        popular: 95
+      },
+      {
+        title: "تا بی‌نهایت",
+        artist: "سارا کیانی",
+        genre: "سینمایی",
+        genreLabel: "موسیقی عروسی و ارکسترال",
+        mood: "عاشقانه",
+        bpm: 86,
+        duration: "۰۳:۵۸",
+        format: "WAV + Stems",
+        price: 420000,
+        priceLabel: "۴۲۰,۰۰۰ تومان",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrDpMcODhKNj1mb5XDJ2EvuV7f7Qc_4ZJAqbKUHNkE6fnn4jn4dmdLtZRV4dld0C5k5kLELEnQHfX0YqiqoylOi1wvDdVZNCS6VqTJou6f7ZUnZfYLMUXqk8Q_NvlN2ShR-IU5cs2f4IrHv8zA7JZcmJWuzZyQAntFi9nNU59sMq6RWnUZJTpjgGnVZeitV3CHF2zM5NGLAzLrNjuYBxtD3t-mmi_CjHsEmyYax8wTjFZqzhN07OoSLW7spo",
+        popular: 92
+      },
+      {
+        title: "مسیر ناشناخته",
+        artist: "کیان راد",
+        genre: "ترنس",
+        genreLabel: "ترنس و تکنو",
+        mood: "انرژیک",
+        bpm: 136,
+        duration: "۰۵:۱۰",
+        format: "WAV 24-bit",
+        price: 310000,
+        priceLabel: "۳۱۰,۰۰۰ تومان",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrAcVlM0oWZfojcOzoSJ9wwz5IJBDNwPppmTcSWlkiMOUKSY7ZDnQHS-ZVP2MCF8Dx9HjyTRAKB6YeHrAHCj0vvuzopPq2RkwWpTIED4S1F3ZyzKCDDiJ-5SU8KNRaEWMfDl8hsWXjOsLjdcLqBV0LbIZkRszYVgetS36xkRrdkFDcLcU3xuhiPE1VYvNnGbze3GS9x728XuPeX5DZ4xxoueNUvrK9oQDncwUNTKAggT7rXaAiKF2OSoUfSwt8SER3uP1I0",
+        popular: 89
+      },
+      {
+        title: "شب‌های بی‌صدا",
+        artist: "سارا کیانی",
+        genre: "بی‌کلام",
+        genreLabel: "آرامش‌بخش و بی‌کلام",
+        mood: "آرام",
+        bpm: 72,
+        duration: "۰۴:۲۶",
+        format: "WAV 24-bit",
+        price: 240000,
+        priceLabel: "۲۴۰,۰۰۰ تومان",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrDAcZtDumE6aF_rMhXMSg54nQ1_M83vb3nABErVYjmc7YiZXjnIxcRsknuffvEnGQe9-HKhYjhQ96oBUIVMI9xRYyTqTPfyB2OFljnZhWmnJmFBLn7fW4VUeU0-V16gdyhhTdMckAJ18XiU_DQUAGcmdSmXe9wZvFw69hK-AwYY2N7ggAg1N_EkXp7py5NYNWzUrrB-R3sE1xts_lwaye-l5ZDTdB9j_ZeSzEAricSF0zyJY9wW2LZCtbRzwlH2_w",
+        popular: 87
+      },
+      {
+        title: "افق طلایی",
+        artist: "آرمان نوا",
+        genre: "الکترونیک",
+        genreLabel: "سینت‌ویو حماسی",
+        mood: "حماسی",
+        bpm: 112,
+        duration: "۰۳:۵۰",
+        format: "WAV + MP3",
+        price: 295000,
+        priceLabel: "۲۹۵,۰۰۰ تومان",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrBpFTB4JJPmV3wtGhXZzzP68MQ6GS62npA2am-AIjNbyBMpgHrijjJjKvA_IWZTsTKiNh2uPqcX6NGCPsQi6j9yFqTh-Shz1kQNHz-G4bhxabiGristcAYJdOTYgYsXW9yWKVBumq71jcVkfYNSYFl4SYmUQEfYBwNWtJa2e-IgOoH1xWiPWXNMSjRq-wJfDV44OyRdT2q4FJChNOIspMJ1nUzBrvmojN0GJQXqWufojUEgGRyuOOpJg-fCjA",
+        popular: 84
+      }
+    ];
+
+    let activeGenre = "all";
+    let activeMood = "all";
+    let activeBpm = "all";
+    let cartCount = 2;
+
+    function setGenre(g) {
+      activeGenre = g;
+      document.querySelectorAll(".genre-btn").forEach((btn) => {
+        const isOn = btn.dataset.genre === g;
+        btn.className = isOn
+          ? "genre-btn w-full text-right px-gutter-md py-2 rounded-lg bg-primary text-on-primary font-label text-label-sm flex items-center justify-between"
+          : "genre-btn w-full text-right px-gutter-md py-2 rounded-lg bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm flex items-center justify-between";
+      });
+      applyFilters();
+    }
+
+    function setMood(m) {
+      activeMood = m;
+      document.querySelectorAll(".mood-btn").forEach((btn) => {
+        const isOn = btn.dataset.mood === m;
+        btn.className = isOn
+          ? "mood-btn px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm"
+          : "mood-btn px-3 py-1.5 rounded-full bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm";
+      });
+      applyFilters();
+    }
+
+    function setBpm(b) {
+      activeBpm = b;
+      document.querySelectorAll(".bpm-btn").forEach((btn) => {
+        const isOn = btn.dataset.bpm === b;
+        btn.className = isOn
+          ? "bpm-btn w-full text-right px-gutter-md py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-sm"
+          : "bpm-btn w-full text-right px-gutter-md py-1.5 rounded-lg bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm";
+      });
+      applyFilters();
+    }
+
+    function quickSearch(term) {
+      document.getElementById("search-input").value = term;
+      applyFilters();
+    }
+
+    function resetFilters() {
+      document.getElementById("search-input").value = "";
+      activeGenre = "all";
+      activeMood = "all";
+      activeBpm = "all";
+      setGenre("all");
+      setMood("all");
+      setBpm("all");
+    }
+
+    function addToCart() {
+      cartCount += 1;
+      document.getElementById("cart-badge").textContent = cartCount.toLocaleString("fa-IR");
+    }
+
+    function applyFilters() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const sortVal = document.getElementById("sort-select").value;
+
+      let filtered = catalog.filter((item) => {
+        const matchesQ = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.artist.toLowerCase().includes(q) ||
+          item.genreLabel.toLowerCase().includes(q) ||
+          item.mood.toLowerCase().includes(q);
+        const matchesGenre = activeGenre === "all" || item.genre === activeGenre;
+        const matchesMood = activeMood === "all" || item.mood === activeMood;
+        const matchesBpm =
+          activeBpm === "all" ||
+          (activeBpm === "slow" && item.bpm <= 90) ||
+          (activeBpm === "mid" && item.bpm > 90 && item.bpm <= 120) ||
+          (activeBpm === "fast" && item.bpm > 120);
+        return matchesQ && matchesGenre && matchesMood && matchesBpm;
+      });
+
+      if (sortVal === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      else if (sortVal === "price-desc") filtered.sort((a, b) => b.price - a.price);
+      else if (sortVal === "bpm-desc") filtered.sort((a, b) => b.bpm - a.bpm);
+      else filtered.sort((a, b) => b.popular - a.popular);
+
+      document.getElementById("results-count").textContent = `${filtered.length.toLocaleString("fa-IR")} قطعه یافت شد`;
+      document.getElementById("active-filter-label").textContent = activeGenre === "all" ? "همه سبک‌ها" : activeGenre;
+
+      const listEl = document.getElementById("results-list");
+      listEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="glass-box rounded-xl p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md">
+            <span class="material-symbols-outlined text-display-lg text-soft-violet" aria-hidden="true">music_off</span>
+            <h3 class="font-headline text-headline-md text-on-surface">قطعه‌ای با این فیلترها پیدا نشد</h3>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose">فیلترها را تغییر دهید یا از دکمه پاک کردن استفاده کنید تا تمام آثار کتابخانه نمایش داده شوند.</p>
+            <button type="button" onclick="resetFilters()" class="px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg">نمایش همه قطعات</button>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "glass-box glass-box-interactive rounded-xl p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center";
+        card.innerHTML = `
+          <div class="md:col-span-5 flex items-center gap-gutter-md">
+            <img src="${item.cover}" alt="کاور ${item.title}" class="w-16 h-16 rounded-lg object-cover shrink-0 border border-outline">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface">${item.title}</h3>
+                <span class="px-2 py-0.5 rounded-full bg-surface border border-cyan-accent/40 text-cyan-accent font-label text-label-sm">AI</span>
+              </div>
+              <span class="font-body text-body-md text-on-surface-variant">${item.artist} · ${item.genreLabel}</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-3 flex flex-wrap items-center gap-gutter-sm text-on-surface-variant">
+            <span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline font-label text-label-sm text-soft-violet">${item.mood}</span>
+            <span class="font-mono text-mono-sm tabular-nums">${item.bpm.toLocaleString("fa-IR")} BPM</span>
+            <span class="font-mono text-mono-sm tabular-nums">${item.duration}</span>
+          </div>
+
+          <div class="md:col-span-4 flex items-center justify-between md:justify-end gap-gutter-sm">
+            <span class="font-title text-title-md text-on-surface">${item.priceLabel}</span>
+            <a href="../fullscreen-player/FullscreenPlayer.html" aria-label="پخش ${item.title}" class="w-10 h-10 rounded-full bg-surface-container-high border border-outline text-on-surface flex items-center justify-center hover:border-cyan-accent hover:text-cyan-accent transition-colors">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
+            </a>
+            <button type="button" onclick="addToCart()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-accent hover:text-on-primary-accent transition-colors">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add_shopping_cart</span>
+              <span>افزودن</span>
+            </button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    applyFilters();
+
+    // Subtle 3D Spatial Waveform Background
+    (function initSearchBg() {
+      if (typeof THREE === "undefined") return;
+      try {
+        const canvas = document.getElementById("search-bg-canvas");
+        if (!canvas) return;
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0F0D0C, 0.06);
+        const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 10);
+
+        const waveConfigs = [
+          { color: 0x3CDDC7, y: 1.6, z: -2.0, amp: 0.7, freq: 1.2, speed: 1.3, opacity: 0.45 },
+          { color: 0xFD5835, y: 0.0, z: -3.5, amp: 0.9, freq: 0.95, speed: 1.0, opacity: 0.42 },
+          { color: 0xF8BC63, y: -1.6, z: -5.0, amp: 0.65, freq: 1.4, speed: 1.5, opacity: 0.38 }
+        ];
+        const pts = 100;
+        const waves = waveConfigs.map((cfg) => {
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pts * 3), 3));
+          const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: cfg.opacity }));
+          line.position.set(0, cfg.y, cfg.z);
+          scene.add(line);
+          return { geo, cfg };
+        });
+
+        window.addEventListener("resize", () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+          waves.forEach(({ geo, cfg }) => {
+            const attr = geo.attributes.position;
+            for (let i = 0; i < pts; i++) {
+              const x = (i / pts - 0.5) * 22;
+              const y = Math.sin(x * cfg.freq + t * cfg.speed) * cfg.amp * Math.cos(x * 0.25);
+              const z = Math.cos(x * 0.8 - t * 0.8) * 0.5;
+              attr.setXYZ(i, x, y, z);
+            }
+            attr.needsUpdate = true;
+          });
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

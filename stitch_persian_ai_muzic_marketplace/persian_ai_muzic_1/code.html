@@ -1,0 +1,1482 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persian AI Muzic — موسیقی فراتر از تصور</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F0D0C',
+        'surface-container-low': '#171311',
+        'surface-container': '#1F1B19',
+        'surface-container-high': '#2B2523',
+        'on-surface': '#F9EFEB',
+        'on-surface-variant': '#B2A9A6',
+        'primary': '#B52603',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#FD5835',
+        'on-primary-accent': '#0F0D0C',
+        'cyan-accent': '#3CDDC7',
+        'on-cyan-accent': '#00201C',
+        'soft-violet': '#F8BC63',
+        'on-soft-violet': '#291800',
+        'outline': '#342F2D',
+        'outline-variant': '#272220',
+        'success': '#10B981',
+        'on-success': '#041E15',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1300',
+        'error': '#FF5449',
+        'on-error': '#2D0002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '68px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'carousel-shift': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'carousel-shift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'carousel-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Custom Play Cursor */
+    #custom-play-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+      transition: opacity 150ms ease-out, transform 150ms ease-out;
+      background: radial-gradient(circle at 30% 30%, #F8BC63, #B52603 70%);
+      box-shadow: 0 0 28px rgba(253, 88, 53, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #custom-play-cursor.is-visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .playable-track:hover {
+      cursor: none;
+    }
+
+    /* 3D Carousel Perspective */
+    .carousel-stage {
+      perspective: 1400px;
+    }
+    .carousel-card {
+      transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 450ms cubic-bezier(0.22, 1, 0.36, 1), filter 450ms ease;
+      transform-style: preserve-3d;
+    }
+
+    /* Subtle floating animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    /* 3D Floating Player Dock */
+    .player-3d-stage {
+      perspective: 1200px;
+    }
+    .player-3d-deck {
+      transform: rotateX(6deg) translateZ(0);
+      transform-style: preserve-3d;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease;
+      box-shadow:
+        0 24px 50px -12px rgba(15, 13, 12, 0.92),
+        0 0 36px -8px rgba(248, 188, 99, 0.32),
+        inset 0 1px 0 rgba(249, 239, 235, 0.16);
+    }
+    .player-3d-stage:hover .player-3d-deck {
+      transform: rotateX(0deg) translateY(-4px) translateZ(12px);
+      box-shadow:
+        0 30px 60px -12px rgba(15, 13, 12, 0.95),
+        0 0 44px -6px rgba(60, 221, 199, 0.32),
+        inset 0 1px 0 rgba(249, 239, 235, 0.24);
+    }
+    .player-3d-cover-wrap {
+      transform: translateZ(24px) rotateY(-10deg);
+      transform-style: preserve-3d;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(253, 88, 53, 0.38);
+      transition: transform 300ms ease;
+    }
+    .player-3d-stage:hover .player-3d-cover-wrap {
+      transform: translateZ(32px) rotateY(0deg) scale(1.04);
+    }
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-3d-disc {
+      background: repeating-radial-gradient(
+        circle at center,
+        #0F0D0C 0px,
+        #0F0D0C 2px,
+        #2B2523 3px,
+        #0F0D0C 4px
+      );
+      box-shadow: 0 0 18px rgba(248, 188, 99, 0.28), inset 0 0 10px rgba(253, 88, 53, 0.35);
+      animation: spinVinyl 4.5s linear infinite;
+      animation-play-state: running;
+    }
+    .is-playing .vinyl-3d-disc {
+      animation-duration: 2.8s;
+      box-shadow: 0 0 24px rgba(60, 221, 199, 0.5), inset 0 0 12px rgba(248, 188, 99, 0.55);
+    }
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.25); opacity: 0.65; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 0.8s ease-in-out infinite;
+      animation-play-state: running;
+      box-shadow: 0 0 8px rgba(248, 188, 99, 0.45);
+    }
+    .is-playing .eq-bar {
+      animation-duration: 0.55s;
+    }
+    .carousel-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: -12px;
+      width: 12px;
+      background: linear-gradient(90deg, #342F2D, #171311);
+      transform: rotateY(90deg);
+      transform-origin: left;
+    }
+
+    /* True Frosted Glassmorphism */
+    .glass-box {
+      background: linear-gradient(
+        135deg,
+        rgba(43, 37, 35, 0.46) 0%,
+        rgba(23, 19, 17, 0.30) 100%
+      );
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid rgba(248, 188, 99, 0.16);
+      box-shadow:
+        0 14px 36px -10px rgba(15, 13, 12, 0.68),
+        inset 0 1px 0 rgba(249, 239, 235, 0.2),
+        inset 0 -1px 0 rgba(60, 221, 199, 0.08);
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), border-color 250ms ease, background 250ms ease, box-shadow 250ms ease;
+    }
+    .glass-box:hover {
+      background: linear-gradient(
+        135deg,
+        rgba(52, 47, 45, 0.56) 0%,
+        rgba(31, 27, 25, 0.38) 100%
+      );
+      border-color: rgba(248, 188, 99, 0.45);
+      box-shadow:
+        0 18px 42px -10px rgba(15, 13, 12, 0.78),
+        0 0 24px -6px rgba(253, 88, 53, 0.28),
+        inset 0 1px 0 rgba(249, 239, 235, 0.28);
+    }
+    .glass-pill {
+      background: rgba(31, 27, 25, 0.38);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid rgba(248, 188, 99, 0.18);
+      box-shadow: inset 0 1px 0 rgba(249, 239, 235, 0.18);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow, .carousel-card, #custom-play-cursor, .player-3d-deck, .player-3d-cover-wrap, .vinyl-3d-disc, .eq-bar {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] pb-28 overflow-x-hidden relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Full-Screen 3D Rotating Headphones & Waveform Spatial Background -->
+  <canvas id="bg-3d-waveform-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none" aria-hidden="true" width="1600" height="6693" style="width: 1280px; height: 5355px;"></canvas>
+
+  <!-- Custom Play Cursor (Desktop) -->
+  <div id="custom-play-cursor" aria-hidden="true">
+    <span id="cursor-icon" class="material-symbols-outlined text-on-primary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+  </div>
+
+  <!-- A. Sticky Glass Header -->
+  <header class="sticky top-0 z-40 w-full bg-surface/80 backdrop-blur-md border-b border-outline">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <!-- Start Group: Brand Logo + Main Navigation (Right in RTL Persian, Left in LTR English) -->
+      <div class="flex items-center gap-gutter-xl min-w-0">
+        <a href="#" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent rounded-md">
+          <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">graphic_eq</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-none">Persian AI Muzic</span>
+            <span id="brand-tagline" data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent mt-1">موسیقی فراتر از تصور</span>
+          </div>
+        </a>
+
+        <!-- Main Navigation -->
+        <nav id="main-nav" aria-label="منوی اصلی" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#hero" data-fa="صفحه اصلی" data-en="Home" data-design-text-token="label-lg" class="nav-link font-label text-label-lg text-on-surface hover:text-cyan-accent transition-colors duration-state-change">صفحه اصلی</a>
+          <a href="../music-search/MusicSearch.html" data-fa="کتابخانه موسیقی" data-en="Library" data-design-text-token="label-lg" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">کتابخانه موسیقی</a>
+          <a href="#categories" data-fa="دسته‌بندی‌ها" data-en="Categories" data-design-text-token="label-lg" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">دسته‌بندی‌ها</a>
+          <a href="#carousel" data-fa="آلبوم‌های هوش مصنوعی" data-en="AI Albums" data-design-text-token="label-lg" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">آلبوم‌های هوش مصنوعی</a>
+          <a href="#creators" data-fa="خالقان اثر" data-en="Creators" data-design-text-token="label-lg" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">خالقان اثر</a>
+          <a href="../custom-order/CustomOrder.html" data-fa="سفارش موسیقی اختصاصی" data-en="Custom Order" data-design-text-token="label-lg" class="nav-link font-label text-label-lg text-soft-violet hover:text-cyan-accent transition-colors duration-state-change">سفارش موسیقی اختصاصی</a>
+          <a href="#footer" data-fa="درباره ما" data-en="About" data-design-text-token="label-lg" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">درباره ما</a>
+        </nav>
+      </div>
+
+      <!-- Header Utility Actions -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- Language Switcher -->
+        <div class="flex items-center rounded-full glass-box border border-outline p-1 backdrop-blur-md" role="group" aria-label="تغییر زبان">
+          <button id="lang-fa-btn" type="button" onclick="setLanguage(&#39;fa&#39;)" class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm transition-colors">FA</button>
+          <button id="lang-en-btn" type="button" onclick="setLanguage(&#39;en&#39;)" class="px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors">EN</button>
+        </div>
+
+        <a href="../music-search/MusicSearch.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="جستجو" class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-box border border-outline text-on-surface hover:border-cyan-accent transition-colors duration-state-change backdrop-blur-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+        </a>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="علاقه‌مندی‌ها" class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-box border border-outline text-on-surface hover:border-primary-accent transition-colors duration-state-change backdrop-blur-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+        </button>
+
+        <a href="../checkout/Checkout.html" aria-label="سبد خرید" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full glass-box border border-outline text-on-surface hover:border-cyan-accent transition-colors duration-state-change backdrop-blur-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span id="cart-badge" data-design-text-token="mono-sm" class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-cyan-accent text-on-cyan-accent font-mono text-mono-sm flex items-center justify-center">۲</span>
+        </a>
+
+        <a href="../account/AccountDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="حساب کاربری" class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-box border border-outline text-on-surface hover:border-soft-violet transition-colors duration-state-change backdrop-blur-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- B. Hero Section — Immersive 3D Music World -->
+    <section id="hero" class="relative overflow-hidden border-b border-outline">
+      <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg z-10">
+          <div class="inline-flex self-start">
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full glass-box border border-cyan-accent/40 text-cyan-accent font-label text-label-sm backdrop-blur-md">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-sm">اولین مارکت‌پلیس سه‌بعدی موسیقی هوش مصنوعی</span>
+            </span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">
+            دنیایی از موسیقی، فراتر از مرزهای تصور
+          </h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            به دنیای موسیقی‌های ساخته‌شده با هوش مصنوعی خوش آمدید؛ موسیقی‌های منحصربه‌فرد برای هر احساس، هر لحظه و هر داستان.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <a href="#carousel" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:bg-primary-accent hover:text-on-primary-accent hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+              <span data-design-text-token="label-lg">کشف دنیای موسیقی</span>
+            </a>
+
+            <a href="#custom-order" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full glass-box border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-soft-violet hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent backdrop-blur-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+              <span data-design-text-token="label-lg">سفارش موسیقی اختصاصی</span>
+            </a>
+          </div>
+
+          <!-- Studio Stats -->
+          <div class="grid grid-cols-3 gap-gutter-lg pt-gutter-lg border-t border-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">۴,۸۰۰+</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">قطعه اورجینال AI</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-cyan-accent">۱۸۰+</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">خالق و آهنگساز</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-soft-violet">۱۰۰٪</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">مجوز تجاری امن</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero 3D Minimal Wave Stage -->
+        <div class="lg:col-span-6 relative">
+          <div id="hero-wave-stage" class="glass-box rounded-xl overflow-hidden relative p-gutter-md flex flex-col justify-between min-h-[420px]">
+            <div class="flex items-center justify-between z-10">
+              <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-surface/80 border border-cyan-accent/40 text-cyan-accent font-label text-label-sm">موج صوتی سه‌بعدی</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">AI SPATIAL WAVE · 48kHz</span>
+            </div>
+            <canvas id="hero-wave-canvas" class="w-full h-[320px] block" aria-hidden="true"></canvas>
+            <div class="flex items-center justify-between z-10 pt-gutter-xs border-t border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">پردازش هارمونیک زنده</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-soft-violet">STUDIO MASTER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Featured 3D Music Carousel (LOLA WILDE Inspired) -->
+    <section id="carousel" class="py-section bg-transparent border-b border-outline overflow-hidden">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-10">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent">نمایشگاه سه‌بعدی آلبوم‌ها</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">آلبوم‌های برگزیده هوش مصنوعی</h2>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" id="carousel-prev" aria-label="آلبوم قبلی" class="w-11 h-11 rounded-full glass-box border border-outline text-on-surface flex items-center justify-center hover:border-cyan-accent transition-colors backdrop-blur-md">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+            <button type="button" id="carousel-next" aria-label="آلبوم بعدی" class="w-11 h-11 rounded-full glass-box border border-outline text-on-surface flex items-center justify-center hover:border-cyan-accent transition-colors backdrop-blur-md">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Spatial Album Stage -->
+        <div class="carousel-stage relative h-[430px] flex items-center justify-center">
+          <div id="carousel-track" class="relative w-full h-full flex items-center justify-center"><button type="button" aria-label="آخرین قرار" class="carousel-card absolute w-64 h-64 md:w-72 md:h-72 rounded-xl overflow-hidden border border-outline bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent border-cyan-accent" style="transform: translateX(0px) translateZ(0px) rotateY(0deg) scale(1); opacity: 1; z-index: 20;"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDHKPic2N2X5nzqC8Wrnhm4hLJWmWQ7nJ_Jkq8E2LJABQ2O6t4AnPFYUiCkBN_AfEF6GHyRqFQL-pr4n3UHZuCSO-SEmKnEvfwWaeoo0qIfL7RLgQKexUxUGb8STSi_cu2IHDB6_8rN1uwaacpYHQ61b8u7xJZtGhPRzC0HrArG2GDQoaPV-ko-Ro2W6mbTsd0CHy-5WmcINUXsI63ZlajELsrbfFmpdJ4WgHPedrqL8S1e-HVEs6FZt0b6xGot" alt="آخرین قرار" class="w-full h-full object-cover"></button><button type="button" aria-label="شهر آینده" class="carousel-card absolute w-64 h-64 md:w-72 md:h-72 rounded-xl overflow-hidden border border-outline bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent" style="transform: translateX(-210px) translateZ(-140px) rotateY(18deg) scale(0.86); opacity: 0.72; z-index: 19;"><img src="https://lh3.googleusercontent.com/aida/ALJJyrD0zZ63-1d4YiWO3ky6qJphtXyG1SSOICbyzzP263T-eqE3yIX4nEVWyPvdKwaw5lcjkpaRgySCOSBl1zdyahq_3fQTtFKqGr8qhqVjRj9dlI13ZmbiJv0KhujtvMg4LNHHvK_JDwCldOFAun2xHwEJ62vXsa349wTYWO52-U0ylum9FhohOqckTzm2cx7M3RUaSqEcgEpi4sljM8XWNcP475OZlAbBFnBWj9krEJZZnTkGfK9trtDiTuJoA-eH" alt="شهر آینده" class="w-full h-full object-cover"></button><button type="button" aria-label="تا بی‌نهایت" class="carousel-card absolute w-64 h-64 md:w-72 md:h-72 rounded-xl overflow-hidden border border-outline bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent" style="transform: translateX(-420px) translateZ(-280px) rotateY(36deg) scale(0.72); opacity: 0.44; z-index: 18;"><img src="https://lh3.googleusercontent.com/aida/ALJJyrA9ZdaL22lgPS7RXdYgMvKHpkusii_eEGOGntj1IwMYm83VyIwWZWLIMm5gFeUVjbqSzLKdJT7WdhbBxlWmNCtfFQmAQNxkojvVh6xR8EWQgxRzh9QNcpuqE5TM7tndESFtOoMBVtNxZokcJ1vmZpYrT_hQmqSbyDEVJzPz1B9eKCebhHJAX1M6gajL2_hlcXgVbHliFG7uJsvKuy46ckGXAHo1zOGiRktHt2YVcjU2Xe-SfrGSDzV7ViKq" alt="تا بی‌نهایت" class="w-full h-full object-cover"></button><button type="button" aria-label="مسیر ناشناخته" class="carousel-card absolute w-64 h-64 md:w-72 md:h-72 rounded-xl overflow-hidden border border-outline bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent" style="transform: translateX(-630px) translateZ(-420px) rotateY(54deg) scale(0.72); opacity: 0; z-index: 17;"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAKP18s7Fz9T754q_8P2_6zBkF6RYqAO7xv4xGfRCoNcDGuy7ww2kD5wRYStdGZT-dQoiUaTfM0kHu7YYMNmim8LiEIKsR0vZwZoVGenb9g4uJA0zZQzN7Uj_mfhplhv87hqWF17Tw3bbOo8xiR6CUaf_jY0UM5ZsgMaK4SLDuDJ1xUwdhD8Sf6rdtDnuN1rLZwHFtqdKwZBstGKAe7lJHS2JxxYdtj4UAHHYOjvkdvGD-hjol5Px_Lioly-Z03Ulat2Zc" alt="مسیر ناشناخته" class="w-full h-full object-cover"></button><button type="button" aria-label="شب‌های بی‌صدا" class="carousel-card absolute w-64 h-64 md:w-72 md:h-72 rounded-xl overflow-hidden border border-outline bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent" style="transform: translateX(-840px) translateZ(-560px) rotateY(72deg) scale(0.72); opacity: 0; z-index: 16;"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDPXSE8T5KutoBeijWRuKrQGsS2EULdFf1Tpvia3MzBrhSHtCJwXL3xt6-9ZgZ4nGZvORUI9khLFR8mYO59boS4woxU3QsXLTo3UAG_dZOzHb91UplXKuujwgYnVVr1yk5-ln57B0ndKnrXngVoYyhvHa22uMV3tT9TNTCoFR81q8jBDI1Re55QQtItXS3QTm32tgs9--RK3Rw_mpVb6Z7Hvc_tRYuZ91ywyhqY5EKmE4-I0P8JTmsrxgT9Y41oHA" alt="شب‌های بی‌صدا" class="w-full h-full object-cover"></button></div>
+        </div>
+
+        <!-- Active Album Info Bar -->
+        <div id="carousel-active-info" class="mt-8 max-w-3xl mx-auto rounded-xl glass-box border border-outline p-gutter-lg flex flex-col md:flex-row items-center justify-between gap-gutter-lg backdrop-blur-md">
+          <div class="flex flex-col gap-gutter-xs text-center md:text-right">
+            <div class="flex items-center justify-center md:justify-start gap-gutter-sm">
+              <span id="active-album-category" data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-surface-container-high text-cyan-accent font-label text-label-sm">سینمایی عاشقانه</span>
+              <span id="active-album-creator" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">آرمان نوا</span>
+            </div>
+            <h3 id="active-album-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">آخرین قرار</h3>
+            <p id="active-album-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">ملودی‌های احساسی ارکسترال و پیانو برای صحنه‌های سینمایی و عاشقانه.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <button type="button" id="active-album-play" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-3 rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-lg hover:border-cyan-accent transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">پیش‌نمایش</span>
+            </button>
+            <button type="button" onclick="addToCart()" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent hover:text-on-primary-accent transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg">خرید آلبوم</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. 3D Spatial Music Player (Below Featured Albums) -->
+    <section id="spatial-player-section" aria-label="پخش‌کننده سه‌بعدی موسیقی" class="py-10 bg-transparent border-b border-outline">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <aside id="global-player" aria-label="پخش‌کننده سه‌بعدی سراسری موسیقی" class="player-3d-stage relative z-20">
+          <div class="player-3d-deck max-w-5xl mx-auto rounded-xl glass-box border border-outline px-gutter-lg py-4 flex flex-wrap md:flex-nowrap items-center justify-between gap-gutter-lg">
+            <!-- 3D Album Cover + Vinyl + Track Info -->
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="relative flex items-center shrink-0">
+                <!-- Peeking 3D Spinning Vinyl Disc -->
+                <div class="vinyl-3d-disc absolute -left-4 w-14 h-14 rounded-full bg-surface border border-outline flex items-center justify-center shadow-lg" aria-hidden="true">
+                  <div class="w-5 h-5 rounded-full bg-primary/80 border border-cyan-accent flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-surface"></div>
+                  </div>
+                </div>
+                <!-- 3D Tilted Floating Cover -->
+                <div class="player-3d-cover-wrap relative z-10 w-16 h-16 -mt-5 rounded-lg overflow-hidden border border-cyan-accent/60 bg-surface-container-high shrink-0">
+                  <img id="player-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrC_HTN8eQ3fInSggGqWHpxbgkltha79YwMykhvWwVE3xO4D5wowvu2hzXdaDZ_1swpbZy3DZHAxUOi6t_zoL82SzSy3sj5cM2hrKpS0YzQNOZoOef9SfVKZF00ibnfpq8fuLwgdnXhNfsejj-Wj4VKNTXLJI0U2XyvqCKK7rpRXtiZg0R5WAvlKlFKUWgr3tq4-q_iUlVmAKzPHTwzX4V2p2gbYNvA46EXgIqTSCzDLs7q6YrR50Hikmd-mPsRB" alt="کاور قطعه در حال پخش" class="w-full h-full object-cover">
+                </div>
+              </div>
+
+              <div class="flex flex-col min-w-0 pr-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span id="player-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">آخرین قرار</span>
+                  <!-- Live 10-Bar 3D Harmonic Spectrum Equalizer -->
+                  <div class="flex items-end gap-0.5 h-5 px-2 py-0.5 rounded-full bg-surface/70 border border-outline shrink-0" aria-hidden="true">
+                    <span class="eq-bar w-1 h-3 rounded-full bg-cyan-accent" style="animation-delay: 0ms;"></span>
+                    <span class="eq-bar w-1 h-4 rounded-full bg-primary-accent" style="animation-delay: 110ms;"></span>
+                    <span class="eq-bar w-1 h-2.5 rounded-full bg-soft-violet" style="animation-delay: 220ms;"></span>
+                    <span class="eq-bar w-1 h-4 rounded-full bg-cyan-accent" style="animation-delay: 90ms;"></span>
+                    <span class="eq-bar w-1 h-3.5 rounded-full bg-primary-accent" style="animation-delay: 310ms;"></span>
+                    <span class="eq-bar w-1 h-4 rounded-full bg-cyan-accent" style="animation-delay: 160ms;"></span>
+                    <span class="eq-bar w-1 h-2.5 rounded-full bg-soft-violet" style="animation-delay: 260ms;"></span>
+                    <span class="eq-bar w-1 h-3.5 rounded-full bg-primary-accent" style="animation-delay: 70ms;"></span>
+                    <span class="eq-bar w-1 h-4 rounded-full bg-cyan-accent" style="animation-delay: 190ms;"></span>
+                    <span class="eq-bar w-1 h-3 rounded-full bg-soft-violet" style="animation-delay: 340ms;"></span>
+                  </div>
+                </div>
+                <span id="player-artist" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant truncate">آرمان نوا · پیش‌نمایش سه‌بعدی</span>
+              </div>
+
+              <button type="button" aria-label="افزودن به علاقه‌مندی‌ها" class="text-on-surface-variant hover:text-primary-accent transition-colors shrink-0 hidden sm:inline-flex">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+              </button>
+            </div>
+
+            <!-- Transport & 3D Progress Rail -->
+            <div class="flex-1 max-w-md flex flex-col items-center gap-gutter-xs">
+              <div class="flex items-center gap-gutter-md">
+                <button type="button" aria-label="پخش تصادفی" class="text-on-surface-variant hover:text-on-surface hidden sm:inline-flex transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">shuffle</span>
+                </button>
+                <button type="button" onclick="prevTrack()" aria-label="قطعه قبلی" class="w-9 h-9 rounded-full bg-surface-container-high border border-outline text-on-surface flex items-center justify-center hover:border-cyan-accent hover:text-cyan-accent transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">skip_next</span>
+                </button>
+                <button type="button" id="player-toggle" onclick="togglePlay()" aria-label="پخش یا توقف" class="w-11 h-11 rounded-full bg-primary text-on-primary border border-soft-violet/40 flex items-center justify-center hover:bg-primary-accent hover:text-on-primary-accent hover:scale-105 transition-transform duration-state-change">
+                  <span id="player-toggle-icon" class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                </button>
+                <button type="button" onclick="nextTrack()" aria-label="قطعه بعدی" class="w-9 h-9 rounded-full bg-surface-container-high border border-outline text-on-surface flex items-center justify-center hover:border-cyan-accent hover:text-cyan-accent transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">skip_previous</span>
+                </button>
+                <button type="button" aria-label="تکرار" class="text-on-surface-variant hover:text-on-surface hidden sm:inline-flex transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">repeat</span>
+                </button>
+              </div>
+              <div class="w-full flex items-center gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">۰۱:۱۲</span>
+                <div class="flex-1 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                  <div class="w-1/3 h-full rounded-full bg-cyan-accent"></div>
+                </div>
+                <span id="player-duration" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">۰۳:۴۲</span>
+              </div>
+            </div>
+
+            <!-- Volume, Queue & Expand -->
+            <div class="hidden md:flex items-center gap-gutter-md shrink-0">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">volume_up</span>
+                <div class="w-16 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                  <div class="w-3/4 h-full rounded-full bg-soft-violet"></div>
+                </div>
+              </div>
+              <button type="button" aria-label="صف پخش" class="w-9 h-9 rounded-full bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface hover:border-primary-accent flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">queue_music</span>
+              </button>
+              <button type="button" aria-label="بزرگ‌نمایی پخش‌کننده" class="w-9 h-9 rounded-full bg-surface-container-high border border-outline text-on-surface-variant hover:text-cyan-accent hover:border-cyan-accent flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_full</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- E. Trending AI Music (MOODFUNK RECORDS Inspired + Custom Play Cursor) -->
+    <section id="trending" class="py-section border-b border-outline">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-8">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-violet">نشانگر پخش تعاملی</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">موسیقی‌های پرطرفدار</h2>
+          </div>
+          <a href="#new-releases" class="inline-flex items-center gap-gutter-xs text-cyan-accent font-label text-label-lg hover:underline">
+            <span data-design-text-token="label-lg">مشاهده همه قطعات</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Track 1 -->
+          <article class="playable-track group rounded-lg glass-box border border-outline p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary-accent backdrop-blur-md" data-track-index="0">
+            <div class="md:col-span-5 flex items-center gap-gutter-md">
+              <div class="relative w-14 h-14 rounded-md overflow-hidden shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_HTN8eQ3fInSggGqWHpxbgkltha79YwMykhvWwVE3xO4D5wowvu2hzXdaDZ_1swpbZy3DZHAxUOi6t_zoL82SzSy3sj5cM2hrKpS0YzQNOZoOef9SfVKZF00ibnfpq8fuLwgdnXhNfsejj-Wj4VKNTXLJI0U2XyvqCKK7rpRXtiZg0R5WAvlKlFKUWgr3tq4-q_iUlVmAKzPHTwzX4V2p2gbYNvA46EXgIqTSCzDLs7q6YrR50Hikmd-mPsRB" alt="کاور آخرین قرار" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">آخرین قرار</h3>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface border border-cyan-accent/40 text-cyan-accent font-label text-label-sm">AI</span>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">آرمان نوا · سینمایی عاشقانه</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-3 flex items-center gap-gutter-lg text-on-surface-variant">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">۰۳:۴۲</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">۹۲ BPM</span>
+            </div>
+
+            <div class="md:col-span-4 flex items-center justify-between md:justify-end gap-gutter-md">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">۲۸۰,۰۰۰ تومان</span>
+              <button type="button" onclick="event.stopPropagation(); addToCart()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-accent hover:text-on-primary-accent transition-colors">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-sm">افزودن</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Track 2 -->
+          <article class="playable-track group rounded-lg glass-box border border-outline p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary-accent backdrop-blur-md" data-track-index="1">
+            <div class="md:col-span-5 flex items-center gap-gutter-md">
+              <div class="relative w-14 h-14 rounded-md overflow-hidden shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJipk2oxFIfyOLYwlfqbjofLH5_RJy95Q8kFLoyjKFJ0Tlh7Iq8f_eR3n3g-CMEhQ1lJh5iQcqrUQPP256kSmPNrqdrihpvjuLKQgTvPUMBXPG0BznxXN0dBQwhy-eDu_qZLVPMy_tsrZn3QLN19OM_j2hqa9eYA1AfdDUanVFYefbmABsiibsbwvEM_NOyrjbOPR5EdSj_Xf1lCfOeJ42RH585gL33EWh4u3Y7lFEXrvx7M5SVpJbEKyfN_Gh" alt="کاور شهر آینده" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">شهر آینده</h3>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface border border-cyan-accent/40 text-cyan-accent font-label text-label-sm">AI</span>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">کیان راد · سایبرپانک الکترونیک</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-3 flex items-center gap-gutter-lg text-on-surface-variant">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">۰۴:۱۵</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">۱۲۸ BPM</span>
+            </div>
+
+            <div class="md:col-span-4 flex items-center justify-between md:justify-end gap-gutter-md">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">۳۵۰,۰۰۰ تومان</span>
+              <button type="button" onclick="event.stopPropagation(); addToCart()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-accent hover:text-on-primary-accent transition-colors">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-sm">افزودن</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Track 3 -->
+          <article class="playable-track group rounded-lg glass-box border border-outline p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary-accent backdrop-blur-md" data-track-index="2">
+            <div class="md:col-span-5 flex items-center gap-gutter-md">
+              <div class="relative w-14 h-14 rounded-md overflow-hidden shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpMcODhKNj1mb5XDJ2EvuV7f7Qc_4ZJAqbKUHNkE6fnn4jn4dmdLtZRV4dld0C5k5kLELEnQHfX0YqiqoylOi1wvDdVZNCS6VqTJou6f7ZUnZfYLMUXqk8Q_NvlN2ShR-IU5cs2f4IrHv8zA7JZcmJWuzZyQAntFi9nNU59sMq6RWnUZJTpjgGnVZeitV3CHF2zM5NGLAzLrNjuYBxtD3t-mmi_CjHsEmyYax8wTjFZqzhN07OoSLW7spo" alt="کاور تا بی‌نهایت" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">تا بی‌نهایت</h3>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface border border-cyan-accent/40 text-cyan-accent font-label text-label-sm">AI</span>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">سارا کیانی · موسیقی عروسی</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-3 flex items-center gap-gutter-lg text-on-surface-variant">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">۰۳:۵۸</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">۸۶ BPM</span>
+            </div>
+
+            <div class="md:col-span-4 flex items-center justify-between md:justify-end gap-gutter-md">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">۴۲۰,۰۰۰ تومان</span>
+              <button type="button" onclick="event.stopPropagation(); addToCart()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-accent hover:text-on-primary-accent transition-colors">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-sm">افزودن</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Track 4 -->
+          <article class="playable-track group rounded-lg glass-box border border-outline p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary-accent backdrop-blur-md" data-track-index="3">
+            <div class="md:col-span-5 flex items-center gap-gutter-md">
+              <div class="relative w-14 h-14 rounded-md overflow-hidden shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcVlM0oWZfojcOzoSJ9wwz5IJBDNwPppmTcSWlkiMOUKSY7ZDnQHS-ZVP2MCF8Dx9HjyTRAKB6YeHrAHCj0vvuzopPq2RkwWpTIED4S1F3ZyzKCDDiJ-5SU8KNRaEWMfDl8hsWXjOsLjdcLqBV0LbIZkRszYVgetS36xkRrdkFDcLcU3xuhiPE1VYvNnGbze3GS9x728XuPeX5DZ4xxoueNUvrK9oQDncwUNTKAggT7rXaAiKF2OSoUfSwt8SER3uP1I0" alt="کاور مسیر ناشناخته" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">مسیر ناشناخته</h3>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface border border-cyan-accent/40 text-cyan-accent font-label text-label-sm">AI</span>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">کیان راد · ترنس و تکنو</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-3 flex items-center gap-gutter-lg text-on-surface-variant">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">۰۵:۱۰</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">۱۳۶ BPM</span>
+            </div>
+
+            <div class="md:col-span-4 flex items-center justify-between md:justify-end gap-gutter-md">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">۳۱۰,۰۰۰ تومان</span>
+              <button type="button" onclick="event.stopPropagation(); addToCart()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-accent hover:text-on-primary-accent transition-colors">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-sm">افزودن</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Track 5 -->
+          <article class="playable-track group rounded-lg glass-box border border-outline p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary-accent backdrop-blur-md" data-track-index="4">
+            <div class="md:col-span-5 flex items-center gap-gutter-md">
+              <div class="relative w-14 h-14 rounded-md overflow-hidden shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAcZtDumE6aF_rMhXMSg54nQ1_M83vb3nABErVYjmc7YiZXjnIxcRsknuffvEnGQe9-HKhYjhQ96oBUIVMI9xRYyTqTPfyB2OFljnZhWmnJmFBLn7fW4VUeU0-V16gdyhhTdMckAJ18XiU_DQUAGcmdSmXe9wZvFw69hK-AwYY2N7ggAg1N_EkXp7py5NYNWzUrrB-R3sE1xts_lwaye-l5ZDTdB9j_ZeSzEAricSF0zyJY9wW2LZCtbRzwlH2_w" alt="کاور شب‌های بی‌صدا" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">شب‌های بی‌صدا</h3>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface border border-cyan-accent/40 text-cyan-accent font-label text-label-sm">AI</span>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">سارا کیانی · آرامش‌بخش و بی‌کلام</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-3 flex items-center gap-gutter-lg text-on-surface-variant">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">۰۴:۲۶</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">۷۲ BPM</span>
+            </div>
+
+            <div class="md:col-span-4 flex items-center justify-between md:justify-end gap-gutter-md">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">۲۴۰,۰۰۰ تومان</span>
+              <button type="button" onclick="event.stopPropagation(); addToCart()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-accent hover:text-on-primary-accent transition-colors">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-sm">افزودن</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. Music Categories («موسیقی برای هر لحظه») -->
+    <section id="categories" class="py-section bg-transparent border-b border-outline">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="flex flex-col gap-gutter-xs mb-10">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent">دسته‌بندی‌های هوشمند</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">موسیقی برای هر لحظه</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+          <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl glass-box border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1 hover:border-primary-accent backdrop-blur-md">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-primary-accent" aria-hidden="true">celebration</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">۳۴۰+ اثر</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">مناسبت‌های خاص</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">تولد، نامزدی، عروسی، سالگرد، ولنتاین و جشن فارغ‌التحصیلی</p>
+            </div>
+          </a>
+
+          <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl glass-box border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1 hover:border-cyan-accent backdrop-blur-md">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-cyan-accent" aria-hidden="true">favorite</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">۵۲۰+ اثر</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">احساسات و حال‌وهوا</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">عاشقانه، غمگین، شاد، آرامش‌بخش، انگیزشی، نوستالژیک و حماسی</p>
+            </div>
+          </a>
+
+          <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl glass-box border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1 hover:border-soft-violet backdrop-blur-md">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-soft-violet" aria-hidden="true">album</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">۸۹۰+ اثر</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">سبک‌های موسیقی</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">پاپ، ترنس، تکنو، هاوس، هیپ‌هاپ، راک، جاز، کلاسیک و سنتی</p>
+            </div>
+          </a>
+
+          <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl glass-box border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1 hover:border-cyan-accent backdrop-blur-md">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-cyan-accent" aria-hidden="true">directions_car</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">۴۱۰+ اثر</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">موسیقی برای فعالیت‌ها</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">رانندگی، ورزش، مطالعه، تمرکز، خواب، مهمانی و سفر</p>
+            </div>
+          </a>
+
+          <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl glass-box border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1 hover:border-primary-accent backdrop-blur-md">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-primary-accent" aria-hidden="true">history</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">۲۱۵+ اثر</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">موسیقی نوستالژیک</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">دهه ۶۰، دهه ۷۰، دهه ۸۰ و ملودی‌های خاطره‌انگیز بازآفرینی‌شده</p>
+            </div>
+          </a>
+
+          <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl glass-box border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1 hover:border-soft-violet backdrop-blur-md">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-soft-violet" aria-hidden="true">piano</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">۶۳۰+ اثر</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">موسیقی بی‌کلام</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">سینمایی، پیانو، الکترونیک، ارکسترال و امبینت</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- G & I. New Releases & AI Music Collections -->
+    <section id="new-releases" class="py-section border-b border-outline">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-10">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-violet">تازه‌های استودیو</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">جدیدترین آثار و مجموعه‌های ویژه</h2>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-3 py-1.5 rounded-full glass-box border border-outline text-on-surface font-label text-label-sm backdrop-blur-md">تولید محتوا</span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-3 py-1.5 rounded-full glass-box border border-outline text-on-surface font-label text-label-sm backdrop-blur-md">تیزر تبلیغاتی</span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-3 py-1.5 rounded-full glass-box border border-outline text-on-surface font-label text-label-sm backdrop-blur-md">پادکست و بازی</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl glass-box border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md backdrop-blur-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full aspect-square rounded-lg overflow-hidden bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJipk2oxFIfyOLYwlfqbjofLH5_RJy95Q8kFLoyjKFJ0Tlh7Iq8f_eR3n3g-CMEhQ1lJh5iQcqrUQPP256kSmPNrqdrihpvjuLKQgTvPUMBXPG0BznxXN0dBQwhy-eDu_qZLVPMy_tsrZn3QLN19OM_j2hqa9eYA1AfdDUanVFYefbmABsiibsbwvEM_NOyrjbOPR5EdSj_Xf1lCfOeJ42RH585gL33EWh4u3Y7lFEXrvx7M5SVpJbEKyfN_Gh" alt="شهر آینده" class="w-full h-full object-cover">
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent">۱۲ آذر ۱۴۰۵</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">WAV + MP3</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">شهر آینده</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">کیان راد · مناسب ویدیوهای تبلیغاتی و بازی</p>
+              </header>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">۳۵۰,۰۰۰ تومان</span>
+              <button type="button" onclick="playTrack(1)" class="px-gutter-md py-1.5 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors">پخش</button>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl glass-box border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md backdrop-blur-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full aspect-square rounded-lg overflow-hidden bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpMcODhKNj1mb5XDJ2EvuV7f7Qc_4ZJAqbKUHNkE6fnn4jn4dmdLtZRV4dld0C5k5kLELEnQHfX0YqiqoylOi1wvDdVZNCS6VqTJou6f7ZUnZfYLMUXqk8Q_NvlN2ShR-IU5cs2f4IrHv8zA7JZcmJWuzZyQAntFi9nNU59sMq6RWnUZJTpjgGnVZeitV3CHF2zM5NGLAzLrNjuYBxtD3t-mmi_CjHsEmyYax8wTjFZqzhN07OoSLW7spo" alt="تا بی‌نهایت" class="w-full h-full object-cover">
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent">۱۰ آذر ۱۴۰۵</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">WAV + Stems</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">تا بی‌نهایت</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">سارا کیانی · موسیقی عروسی و فیلم کوتاه</p>
+              </header>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">۴۲۰,۰۰۰ تومان</span>
+              <button type="button" onclick="playTrack(2)" class="px-gutter-md py-1.5 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors">پخش</button>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl glass-box border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md backdrop-blur-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full aspect-square rounded-lg overflow-hidden bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAcZtDumE6aF_rMhXMSg54nQ1_M83vb3nABErVYjmc7YiZXjnIxcRsknuffvEnGQe9-HKhYjhQ96oBUIVMI9xRYyTqTPfyB2OFljnZhWmnJmFBLn7fW4VUeU0-V16gdyhhTdMckAJ18XiU_DQUAGcmdSmXe9wZvFw69hK-AwYY2N7ggAg1N_EkXp7py5NYNWzUrrB-R3sE1xts_lwaye-l5ZDTdB9j_ZeSzEAricSF0zyJY9wW2LZCtbRzwlH2_w" alt="شب‌های بی‌صدا" class="w-full h-full object-cover">
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent">۰۸ آذر ۱۴۰۵</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">WAV 24-bit</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">شب‌های بی‌صدا</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">سارا کیانی · پادکست و مدیتیشن</p>
+              </header>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">۲۴۰,۰۰۰ تومان</span>
+              <button type="button" onclick="playTrack(4)" class="px-gutter-md py-1.5 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors">پخش</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- J. Custom AI Music Promotion -->
+    <section id="custom-order" class="py-section bg-transparent border-b border-outline">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent">استودیو تولید اختصاصی</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">داستانت را به موسیقی تبدیل کن</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            از یک ایده ساده تا یک قطعه موسیقی اختصاصی؛ موسیقی موردنظرت را با سبک، حس‌وحال، سازبندی و زبان دلخواهت سفارش بده.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent hover:text-on-primary-accent transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg">سفارش موسیقی اختصاصی</span>
+            </a>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">تحویل بین ۲۴ تا ۷۲ ساعت · مالکیت کامل</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-xl overflow-hidden border border-outline glass-box animate-float-slow backdrop-blur-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZMGe_8K-UWBFEq-nyJB9zUUZbX1aHus2tzK_8Bv3R80GsEZbeA4kdbkE6kgUIXb0ZN6q9243kbThhR7_UE5J1kmk_GPb9tBWnsdmpMOBOz86sv6xi2_64atbIjIIfN-jbg0IQS0HGOV6hkxSy8j5YQ2JHJ0DlKehuxKYS2MX77nN5e4bkit7XFL2qHIbkIakcLL6gAk_HNEYEjld0avMO6_PBScvnPJ_KxYP8KfSgiaEULhYfYw" alt="میکروفون استودیویی سه‌بعدی با امواج صوتی هولوگرافیک" class="w-full aspect-square object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- K. Featured Creators -->
+    <section id="creators" class="py-section border-b border-outline">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="flex flex-col gap-gutter-xs mb-10">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-violet">جامعه هنرمندان AI</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">خالقان برگزیده</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-xl glass-box border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-md backdrop-blur-md">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfT8jEvq2TimRLtkRJnw_mjsKqZryQBB8VVRp_asuukcXhqyhgbleoJe7eSfNNggiho5joUjTmB2zFMWHV1MGJYcYbKiAeFEjfhZOYpwAmjgSxlnS9vNaB7P1a-5wFQ1a21LVtUkZ7X3tMsS4dsw6imeOAVO0YCuR2ZH-kqikZ84XnBS4IlcSO6-tKW_AdVoIXx4Y30ecX4gzce93-X-hIHe6NCRww-6I9foI0FdA8uiWeIMHcXw" alt="آرمان نوا" class="w-16 h-16 rounded-full object-cover border border-outline">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">آرمان نوا</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent">سینمایی · عاشقانه · ارکسترال</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">۴۸ قطعه منتشرشده · اثر شاخص: «آخرین قرار»</p>
+            <button type="button" class="w-full py-2.5 rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-lg hover:border-primary-accent transition-colors">دنبال کردن</button>
+          </article>
+
+          <article class="h-full rounded-xl glass-box border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-md backdrop-blur-md">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGwO0yKt2kDdzI5qgozSm30qv-CZDLijyM1nRq61Nc4Amo6AB2zo4jaKgyufACRKI5LtQWPDwoABvXqZgVzqU4y87_-kmnoXxpbN14XBDKm34BktIqxL1Ag0nYJ88g4TmIyMiz9wqOqnWWu7Lt3xRG6FzwlYR_dbY4Etc8ruadgALqS1vwig3ExhAlh3BpN1SNm3tnhl4Qng3mv_OWP0aU8MT872ZwPpApp8glTJ6g5dGE2VTD" alt="سارا کیانی" class="w-16 h-16 rounded-full object-cover border border-outline">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">سارا کیانی</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent">عروسی · پیانو · امبینت</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">۶۲ قطعه منتشرشده · اثر شاخص: «تا بی‌نهایت»</p>
+            <button type="button" class="w-full py-2.5 rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-lg hover:border-primary-accent transition-colors">دنبال کردن</button>
+          </article>
+
+          <article class="h-full rounded-xl glass-box border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-md backdrop-blur-md">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6VVwZpqSxCRl-e3w6dculqSwI1ugFOtuUGv-EZ83-qH9qJFjI0Gfe4n2do_4SlX265XRSjvF4tDaHvR52YeE7OtEDHVCj6U8Qd-u4fZlFWQojeQpBqBfCZeEykhPjL3tcNXcgQH85eBnE5IQ4xaGaSbgEmooSlHR5pJaUfSU-OUQDtZE4AeFDD_siwh5XWpOfKn7cVS_StNhHHF6GF9m4gXX_bvFP37_EksdryPmcmuwsjNz7" alt="کیان راد" class="w-16 h-16 rounded-full object-cover border border-outline">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">کیان راد</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent">سایبرپانک · ترنس · الکترونیک</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">۳۹ قطعه منتشرشده · اثر شاخص: «شهر آینده»</p>
+            <button type="button" class="w-full py-2.5 rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-lg hover:border-primary-accent transition-colors">دنبال کردن</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- L & M. Testimonials & Newsletter -->
+    <section class="py-section bg-transparent border-b border-outline">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 rounded-xl glass-box border border-outline p-gutter-xl flex flex-col gap-gutter-md backdrop-blur-md">
+          <span class="material-symbols-outlined text-headline-md text-cyan-accent" aria-hidden="true">format_quote</span>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+            «برای تیزر برندمان به یک موسیقی سینمایی بی‌کلام نیاز داشتیم که کپی‌رایت نداشته باشد. قطعه اختصاصی‌ای که از Persian AI Muzic گرفتیم فراتر از انتظارمان بود.»
+          </p>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">نیما فرهادی — کارگردان هنری استودیو ویستا</span>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">از دنیای موسیقی عقب نمان</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            جدیدترین آلبوم‌های هوش مصنوعی و کدهای تخفیف ویژه را مستقیماً در ایمیل خود دریافت کن.
+          </p>
+          <form class="flex flex-col sm:flex-row gap-gutter-sm" onsubmit="event.preventDefault();">
+            <input type="email" placeholder="ایمیل خود را وارد کنید..." aria-label="ایمیل عضویت در خبرنامه" class="flex-1 rounded-full glass-box border border-outline px-gutter-lg py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-cyan-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent backdrop-blur-md">
+            <button type="submit" class="px-gutter-xl py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent hover:text-on-primary-accent transition-colors shrink-0">عضویت در خبرنامه</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- N. Footer -->
+  <footer id="footer" class="relative z-10 bg-surface/65 backdrop-blur-md border-t border-outline py-section">
+    <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Persian AI Muzic</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          مارکت‌پلیس تخصصی کشف، خرید و سفارش موسیقی‌های ساخته‌شده با هوش مصنوعی با مجوز رسمی تجاری.
+        </p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-2">دسترسی سریع</h3>
+        <a href="#carousel" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">آلبوم‌های برگزیده</a>
+        <a href="#trending" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">کتابخانه موسیقی</a>
+        <a href="#custom-order" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">سفارش اختصاصی</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-2">راهنما و پشتیبانی</h3>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">راهنمای خرید و دانلود</a>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">شرایط و مجوزهای استفاده</a>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">حریم خصوصی</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-2">ارتباط با ما</h3>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">hello@persianaimuzic.ir</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-2">© ۱۴۰۵ Persian AI Muzic. تمامی حقوق محفوظ است.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="beb3ea044a6fcf06===../../images/album_akharin_gharar.jpg|||c469f37457deb002===../../images/album_shahre_ayandeh.jpg|||1b7fb389a30e3fd6===../../images/album_ta_binahayat.jpg|||a396e5de62e5c696===../../images/album_masire_nashenakhteh.jpg|||f5462b664f5798e5===../../images/album_shabhaye_biseda.jpg">
+    const tracks = [
+      {
+        title: "آخرین قرار",
+        artist: "آرمان نوا",
+        category: "سینمایی عاشقانه",
+        desc: "ملودی‌های احساسی ارکسترال و پیانو برای صحنه‌های سینمایی و عاشقانه.",
+        duration: "۰۳:۴۲",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrC_HTN8eQ3fInSggGqWHpxbgkltha79YwMykhvWwVE3xO4D5wowvu2hzXdaDZ_1swpbZy3DZHAxUOi6t_zoL82SzSy3sj5cM2hrKpS0YzQNOZoOef9SfVKZF00ibnfpq8fuLwgdnXhNfsejj-Wj4VKNTXLJI0U2XyvqCKK7rpRXtiZg0R5WAvlKlFKUWgr3tq4-q_iUlVmAKzPHTwzX4V2p2gbYNvA46EXgIqTSCzDLs7q6YrR50Hikmd-mPsRB"
+      },
+      {
+        title: "شهر آینده",
+        artist: "کیان راد",
+        category: "سایبرپانک الکترونیک",
+        desc: "فضاسازی الکترونیک آینده‌نگر با بیس‌های عمیق و سینت‌سایزرهای مدرن.",
+        duration: "۰۴:۱۵",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrDJipk2oxFIfyOLYwlfqbjofLH5_RJy95Q8kFLoyjKFJ0Tlh7Iq8f_eR3n3g-CMEhQ1lJh5iQcqrUQPP256kSmPNrqdrihpvjuLKQgTvPUMBXPG0BznxXN0dBQwhy-eDu_qZLVPMy_tsrZn3QLN19OM_j2hqa9eYA1AfdDUanVFYefbmABsiibsbwvEM_NOyrjbOPR5EdSj_Xf1lCfOeJ42RH585gL33EWh4u3Y7lFEXrvx7M5SVpJbEKyfN_Gh"
+      },
+      {
+        title: "تا بی‌نهایت",
+        artist: "سارا کیانی",
+        category: "موسیقی عروسی",
+        desc: "قطعه رویایی و لطیف مخصوص لحظه ورود عروس و داماد و کلیپ‌های احساسی.",
+        duration: "۰۳:۵۸",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrDpMcODhKNj1mb5XDJ2EvuV7f7Qc_4ZJAqbKUHNkE6fnn4jn4dmdLtZRV4dld0C5k5kLELEnQHfX0YqiqoylOi1wvDdVZNCS6VqTJou6f7ZUnZfYLMUXqk8Q_NvlN2ShR-IU5cs2f4IrHv8zA7JZcmJWuzZyQAntFi9nNU59sMq6RWnUZJTpjgGnVZeitV3CHF2zM5NGLAzLrNjuYBxtD3t-mmi_CjHsEmyYax8wTjFZqzhN07OoSLW7spo"
+      },
+      {
+        title: "مسیر ناشناخته",
+        artist: "کیان راد",
+        category: "ترنس و تکنو",
+        desc: "ریتم پرانرژی و کوبنده برای پروژه‌های ورزشی، بازی‌ها و محتوای پرتحرک.",
+        duration: "۰۵:۱۰",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrAcVlM0oWZfojcOzoSJ9wwz5IJBDNwPppmTcSWlkiMOUKSY7ZDnQHS-ZVP2MCF8Dx9HjyTRAKB6YeHrAHCj0vvuzopPq2RkwWpTIED4S1F3ZyzKCDDiJ-5SU8KNRaEWMfDl8hsWXjOsLjdcLqBV0LbIZkRszYVgetS36xkRrdkFDcLcU3xuhiPE1VYvNnGbze3GS9x728XuPeX5DZ4xxoueNUvrK9oQDncwUNTKAggT7rXaAiKF2OSoUfSwt8SER3uP1I0"
+      },
+      {
+        title: "شب‌های بی‌صدا",
+        artist: "سارا کیانی",
+        category: "آرامش‌بخش و بی‌کلام",
+        desc: "امواج صوتی آرام برای تمرکز، مطالعه، مدیتیشن و پادکست‌های شبانه.",
+        duration: "۰۴:۲۶",
+        cover: "https://lh3.googleusercontent.com/aida/ALJJyrDAcZtDumE6aF_rMhXMSg54nQ1_M83vb3nABErVYjmc7YiZXjnIxcRsknuffvEnGQe9-HKhYjhQ96oBUIVMI9xRYyTqTPfyB2OFljnZhWmnJmFBLn7fW4VUeU0-V16gdyhhTdMckAJ18XiU_DQUAGcmdSmXe9wZvFw69hK-AwYY2N7ggAg1N_EkXp7py5NYNWzUrrB-R3sE1xts_lwaye-l5ZDTdB9j_ZeSzEAricSF0zyJY9wW2LZCtbRzwlH2_w"
+      }
+    ];
+
+    let activeCarouselIndex = 0;
+    let currentTrackIndex = 0;
+    let isPlaying = false;
+    let cartCount = 2;
+
+    const carouselTrack = document.getElementById("carousel-track");
+    const cursorEl = document.getElementById("custom-play-cursor");
+    const cursorIcon = document.getElementById("cursor-icon");
+
+    function renderCarousel() {
+      carouselTrack.innerHTML = "";
+      tracks.forEach((item, idx) => {
+        const offset = idx - activeCarouselIndex;
+        const absOffset = Math.abs(offset);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.setAttribute("aria-label", item.title);
+        card.className = "carousel-card absolute w-64 h-64 md:w-72 md:h-72 rounded-xl overflow-hidden border border-outline bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent";
+
+        const translateX = offset * -210; // RTL spatial spread
+        const translateZ = absOffset * -140;
+        const rotateY = offset * 18;
+        const scale = Math.max(0.72, 1 - absOffset * 0.14);
+        const opacity = absOffset > 2 ? 0 : Math.max(0.35, 1 - absOffset * 0.28);
+
+        card.style.transform = `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+        card.style.opacity = opacity;
+        card.style.zIndex = 20 - absOffset;
+
+        if (idx === activeCarouselIndex) {
+          card.classList.add("border-cyan-accent");
+        }
+
+        card.innerHTML = `<img src="${item.cover}" alt="${item.title}" class="w-full h-full object-cover">`;
+        card.addEventListener("click", () => {
+          activeCarouselIndex = idx;
+          renderCarousel();
+        });
+        carouselTrack.appendChild(card);
+      });
+
+      const active = tracks[activeCarouselIndex];
+      document.getElementById("active-album-title").textContent = active.title;
+      document.getElementById("active-album-creator").textContent = active.artist;
+      document.getElementById("active-album-category").textContent = active.category;
+      document.getElementById("active-album-desc").textContent = active.desc;
+      document.getElementById("active-album-play").onclick = () => playTrack(activeCarouselIndex);
+    }
+
+    document.getElementById("carousel-prev").addEventListener("click", () => {
+      activeCarouselIndex = (activeCarouselIndex - 1 + tracks.length) % tracks.length;
+      renderCarousel();
+    });
+
+    document.getElementById("carousel-next").addEventListener("click", () => {
+      activeCarouselIndex = (activeCarouselIndex + 1) % tracks.length;
+      renderCarousel();
+    });
+
+    function playTrack(idx) {
+      if (currentTrackIndex === idx && isPlaying) {
+        isPlaying = false;
+      } else {
+        currentTrackIndex = idx;
+        isPlaying = true;
+      }
+      updatePlayerUI();
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      updatePlayerUI();
+    }
+
+    function prevTrack() {
+      currentTrackIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+      isPlaying = true;
+      updatePlayerUI();
+    }
+
+    function nextTrack() {
+      currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+      isPlaying = true;
+      updatePlayerUI();
+    }
+
+    function updatePlayerUI() {
+      const t = tracks[currentTrackIndex];
+      document.getElementById("player-cover").src = t.cover;
+      document.getElementById("player-title").textContent = t.title;
+      document.getElementById("player-artist").textContent = t.artist + " · پیش‌نمایش سه‌بعدی";
+      document.getElementById("player-duration").textContent = t.duration;
+      const iconName = isPlaying ? "pause" : "play_arrow";
+      document.getElementById("player-toggle-icon").textContent = iconName;
+      cursorIcon.textContent = iconName;
+      document.getElementById("global-player").classList.toggle("is-playing", isPlaying);
+    }
+
+    function addToCart() {
+      cartCount += 1;
+      document.getElementById("cart-badge").textContent = cartCount.toLocaleString("fa-IR");
+    }
+
+    // Custom Play Cursor Interaction on Track List
+    document.querySelectorAll(".playable-track").forEach((row) => {
+      const idx = Number(row.dataset.trackIndex);
+      row.addEventListener("mouseenter", () => {
+        cursorIcon.textContent = (currentTrackIndex === idx && isPlaying) ? "pause" : "play_arrow";
+        cursorEl.classList.add("is-visible");
+      });
+      row.addEventListener("mouseleave", () => {
+        cursorEl.classList.remove("is-visible");
+      });
+      row.addEventListener("mousemove", (e) => {
+        cursorEl.style.left = `${e.clientX}px`;
+        cursorEl.style.top = `${e.clientY}px`;
+      });
+      row.addEventListener("click", () => {
+        playTrack(idx);
+        cursorIcon.textContent = isPlaying ? "pause" : "play_arrow";
+      });
+    });
+
+    renderCarousel();
+
+    function setLanguage(lang) {
+      const html = document.documentElement;
+      const faBtn = document.getElementById("lang-fa-btn");
+      const enBtn = document.getElementById("lang-en-btn");
+      const tagline = document.getElementById("brand-tagline");
+      const navLinks = document.querySelectorAll("#main-nav .nav-link");
+
+      if (lang === "en") {
+        html.setAttribute("dir", "ltr");
+        html.setAttribute("lang", "en");
+        if (tagline) tagline.textContent = "Music Beyond Imagination";
+        navLinks.forEach((a) => {
+          if (a.dataset.en) a.textContent = a.dataset.en;
+        });
+        if (enBtn && faBtn) {
+          enBtn.className = "px-2.5 py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm transition-colors";
+          faBtn.className = "px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors";
+        }
+      } else {
+        html.setAttribute("dir", "rtl");
+        html.setAttribute("lang", "fa");
+        if (tagline) tagline.textContent = "موسیقی فراتر از تصور";
+        navLinks.forEach((a) => {
+          if (a.dataset.fa) a.textContent = a.dataset.fa;
+        });
+        if (faBtn && enBtn) {
+          faBtn.className = "px-2.5 py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm transition-colors";
+          enBtn.className = "px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors";
+        }
+      }
+    }
+
+    // Sleek Minimal 3D Flowing Wave Visualizer in Hero (No Gramophone, No Bars)
+    (function initHeroMinimalWave() {
+      if (typeof THREE === "undefined") return;
+      try {
+        const canvas = document.getElementById("hero-wave-canvas");
+        const container = document.getElementById("hero-wave-stage");
+        if (!canvas || !container) return;
+        const w = container.clientWidth || 560;
+        const h = 320;
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+        camera.position.set(0, 0.4, 7.2);
+        camera.lookAt(0, 0, 0);
+
+        const waveConfigs = [
+          { color: 0x3CDDC7, y: 0.25, z: 0.4, amp: 0.72, freq: 1.15, speed: 1.45, opacity: 0.92 },
+          { color: 0xF8BC63, y: 0.0, z: 0.0, amp: 0.95, freq: 0.9, speed: 1.15, opacity: 0.85 },
+          { color: 0xFD5835, y: -0.25, z: -0.4, amp: 0.65, freq: 1.35, speed: 1.65, opacity: 0.78 },
+          { color: 0x3CDDC7, y: 0.12, z: -0.8, amp: 0.48, freq: 1.6, speed: 1.9, opacity: 0.45 },
+          { color: 0xF8BC63, y: -0.15, z: -1.1, amp: 0.52, freq: 0.75, speed: 0.95, opacity: 0.4 }
+        ];
+
+        const pts = 120;
+        const waves = waveConfigs.map((cfg) => {
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pts * 3), 3));
+          const mat = new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: cfg.opacity });
+          const line = new THREE.Line(geo, mat);
+          line.position.set(0, cfg.y, cfg.z);
+          scene.add(line);
+          return { geo, cfg };
+        });
+
+        // Minimal glowing orbital ring behind the wave
+        const ringGeo = new THREE.TorusGeometry(1.55, 0.014, 16, 96);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0xF8BC63, transparent: true, opacity: 0.28 });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.rotation.x = 1.15;
+        scene.add(ring);
+
+        let mx = 0, my = 0;
+        container.addEventListener("mousemove", (e) => {
+          const rect = container.getBoundingClientRect();
+          mx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          my = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+          const boost = isPlaying ? 1.35 : 1.0;
+
+          waves.forEach(({ geo, cfg }, idx) => {
+            const attr = geo.attributes.position;
+            for (let i = 0; i < pts; i++) {
+              const norm = i / (pts - 1);
+              const x = (norm - 0.5) * 9.5;
+              const envelope = Math.sin(norm * Math.PI);
+              const y = Math.sin(x * cfg.freq + t * cfg.speed + idx * 0.6) * cfg.amp * envelope * boost;
+              const z = Math.cos(x * 0.7 - t * 0.8 + idx) * 0.38 * envelope;
+              attr.setXYZ(i, x, y, z);
+            }
+            attr.needsUpdate = true;
+          });
+
+          ring.rotation.z = t * 0.22;
+          ring.rotation.y = Math.sin(t * 0.3) * 0.25;
+
+          camera.position.x += (mx * 0.5 - camera.position.x) * 0.05;
+          camera.position.y += (0.4 - my * 0.3 - camera.position.y) * 0.05;
+          camera.lookAt(0, 0, 0);
+
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (e) {}
+    })();
+
+    // Full-Screen 3D Musical Waveform & Spatial Elements Background
+    (function initBg3DWaveforms() {
+      if (typeof THREE === "undefined") return;
+      try {
+        const canvas = document.getElementById("bg-3d-waveform-canvas");
+        if (!canvas) return;
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0F0D0C, 0.055);
+        const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 10);
+
+        const ambient = new THREE.AmbientLight(0xF8BC63, 0.65);
+        scene.add(ambient);
+        const pLight1 = new THREE.PointLight(0xFD5835, 4.2, 35);
+        pLight1.position.set(6, 4, 6);
+        scene.add(pLight1);
+        const pLight2 = new THREE.PointLight(0x3CDDC7, 3.8, 35);
+        pLight2.position.set(-6, -2, 6);
+        scene.add(pLight2);
+        const rimLight = new THREE.DirectionalLight(0xF8BC63, 1.4);
+        rimLight.position.set(0, 6, -4);
+        scene.add(rimLight);
+
+        // True 3D Sculpted Studio Headphones
+        const headphonesGroup = new THREE.Group();
+        const matteDarkMat = new THREE.MeshStandardMaterial({
+          color: 0x1F1B19,
+          metalness: 0.72,
+          roughness: 0.28
+        });
+        const titaniumMat = new THREE.MeshStandardMaterial({
+          color: 0xCEB49A,
+          metalness: 0.92,
+          roughness: 0.16
+        });
+        const cushionMat = new THREE.MeshStandardMaterial({
+          color: 0x120F0E,
+          metalness: 0.25,
+          roughness: 0.65
+        });
+        const cyanGlowMat = new THREE.MeshStandardMaterial({
+          color: 0x3CDDC7,
+          emissive: 0x3CDDC7,
+          emissiveIntensity: 0.85,
+          metalness: 0.8,
+          roughness: 0.15
+        });
+        const violetGlowMat = new THREE.MeshStandardMaterial({
+          color: 0xF8BC63,
+          emissive: 0xFD5835,
+          emissiveIntensity: 0.85,
+          metalness: 0.8,
+          roughness: 0.15
+        });
+
+        // Padded Headband Arch
+        const bandGeo = new THREE.TorusGeometry(1.55, 0.14, 24, 64, Math.PI * 1.06);
+        const band = new THREE.Mesh(bandGeo, matteDarkMat);
+        band.rotation.z = -Math.PI * 0.03;
+        band.position.y = 0.25;
+        headphonesGroup.add(band);
+
+        // Inner Headband Cushion Strip
+        const innerBandGeo = new THREE.TorusGeometry(1.43, 0.075, 16, 56, Math.PI * 0.9);
+        const innerBand = new THREE.Mesh(innerBandGeo, cushionMat);
+        innerBand.rotation.z = Math.PI * 0.05;
+        innerBand.position.y = 0.25;
+        headphonesGroup.add(innerBand);
+
+        // Helper to build Left & Right Earcups + Yokes
+        function createEarSide(side) {
+          const sideGroup = new THREE.Group();
+          const xSign = side; // -1 left, +1 right
+
+          // Metallic Slider & Yoke Arm
+          const sliderGeo = new THREE.CylinderGeometry(0.065, 0.065, 0.68, 20);
+          const slider = new THREE.Mesh(sliderGeo, titaniumMat);
+          slider.position.set(xSign * 1.56, 0.02, 0);
+          slider.rotation.z = xSign * -0.08;
+          sideGroup.add(slider);
+
+          // Earcup Outer Shell
+          const cupGroup = new THREE.Group();
+          cupGroup.position.set(xSign * 1.52, -0.58, 0);
+          cupGroup.rotation.z = xSign * 0.16;
+
+          const shellGeo = new THREE.CylinderGeometry(0.68, 0.62, 0.34, 48);
+          const shell = new THREE.Mesh(shellGeo, matteDarkMat);
+          shell.rotation.z = Math.PI / 2;
+          cupGroup.add(shell);
+
+          // Outer Dome Cap
+          const capGeo = new THREE.CylinderGeometry(0.46, 0.56, 0.14, 48);
+          const cap = new THREE.Mesh(capGeo, titaniumMat);
+          cap.rotation.z = Math.PI / 2;
+          cap.position.x = xSign * 0.18;
+          cupGroup.add(cap);
+
+          // Luminous LED Halo Ring on Outer Earcup
+          const haloGeo = new THREE.TorusGeometry(0.56, 0.032, 16, 64);
+          const halo = new THREE.Mesh(haloGeo, xSign < 0 ? cyanGlowMat : violetGlowMat);
+          halo.rotation.y = Math.PI / 2;
+          halo.position.x = xSign * 0.19;
+          cupGroup.add(halo);
+
+          // Plush Ear Cushion
+          const padGeo = new THREE.TorusGeometry(0.56, 0.18, 20, 48);
+          const pad = new THREE.Mesh(padGeo, cushionMat);
+          pad.rotation.y = Math.PI / 2;
+          pad.position.x = -xSign * 0.18;
+          cupGroup.add(pad);
+
+          sideGroup.add(cupGroup);
+          return sideGroup;
+        }
+
+        headphonesGroup.add(createEarSide(-1));
+        headphonesGroup.add(createEarSide(1));
+
+        headphonesGroup.scale.set(0.68, 0.68, 0.68);
+        headphonesGroup.position.set(0, 1.85, 1.4);
+        headphonesGroup.rotation.set(0.16, -0.45, 0.06);
+        scene.add(headphonesGroup);
+
+        // Layered 3D Acoustic Waveform Ribbons (multi-strand for luminous depth behind glass)
+        const waveConfigs = [
+          { color: 0x3CDDC7, y: 2.0, z: -1.5, amp: 0.85, freq: 1.25, speed: 1.5, opacity: 0.62 },
+          { color: 0x3CDDC7, y: 1.85, z: -1.8, amp: 0.78, freq: 1.25, speed: 1.5, opacity: 0.35 },
+          { color: 0xFD5835, y: 0.2, z: -3.2, amp: 1.15, freq: 0.95, speed: 1.15, opacity: 0.58 },
+          { color: 0xB52603, y: 0.0, z: -3.6, amp: 1.05, freq: 0.95, speed: 1.15, opacity: 0.38 },
+          { color: 0xF8BC63, y: -1.8, z: -5.0, amp: 0.8, freq: 1.45, speed: 1.85, opacity: 0.5 }
+        ];
+        const pts = 110;
+        const waves = waveConfigs.map((cfg) => {
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pts * 3), 3));
+          const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: cfg.opacity }));
+          line.position.set(0, cfg.y, cfg.z);
+          scene.add(line);
+          return { geo, cfg };
+        });
+
+        // Luminous Sound Particles
+        const pCount = 420;
+        const pGeo = new THREE.BufferGeometry();
+        const pArr = new Float32Array(pCount * 3);
+        for (let i = 0; i < pCount * 3; i += 3) {
+          pArr[i] = (Math.random() - 0.5) * 28;
+          pArr[i + 1] = (Math.random() - 0.5) * 18;
+          pArr[i + 2] = (Math.random() - 0.5) * 18 - 2;
+        }
+        pGeo.setAttribute("position", new THREE.BufferAttribute(pArr, 3));
+        const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xF8BC63, size: 0.065, transparent: true, opacity: 0.6 }));
+        scene.add(particles);
+
+        window.addEventListener("resize", () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+          const scrollRatio = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
+
+          camera.position.y = -scrollRatio * 1.4;
+
+          // Scroll-driven vertical travel (starts at top, moves down on scroll down, moves up on scroll up) + continuous 3D rotation
+          const targetHeadphoneY = camera.position.y + 1.85 - scrollRatio * 3.7;
+          headphonesGroup.position.y += (targetHeadphoneY - headphonesGroup.position.y) * 0.12;
+          headphonesGroup.rotation.y = -0.45 + t * 0.42 + scrollRatio * 1.8;
+          headphonesGroup.rotation.x = 0.16 + Math.sin(t * 0.65) * 0.08;
+          headphonesGroup.rotation.z = Math.cos(t * 0.5) * 0.06;
+
+          waves.forEach(({ geo, cfg }) => {
+            const attr = geo.attributes.position;
+            for (let i = 0; i < pts; i++) {
+              const x = (i / pts - 0.5) * 22;
+              const y = Math.sin(x * cfg.freq + t * cfg.speed + scrollRatio * 4) * cfg.amp * Math.cos(x * 0.25);
+              const z = Math.cos(x * 0.8 - t * 0.9) * 0.6;
+              attr.setXYZ(i, x, y, z);
+            }
+            attr.needsUpdate = true;
+          });
+
+          particles.rotation.y = t * 0.015;
+
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

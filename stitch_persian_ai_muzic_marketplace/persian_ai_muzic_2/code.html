@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سفارش موسیقی اختصاصی — Persian AI Muzic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F0D0C',
+        'surface-container-low': '#171311',
+        'surface-container': '#1F1B19',
+        'surface-container-high': '#2B2523',
+        'on-surface': '#F9EFEB',
+        'on-surface-variant': '#B2A9A6',
+        'primary': '#B52603',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#FD5835',
+        'on-primary-accent': '#0F0D0C',
+        'cyan-accent': '#3CDDC7',
+        'on-cyan-accent': '#00201C',
+        'soft-violet': '#F8BC63',
+        'on-soft-violet': '#291800',
+        'outline': '#342F2D',
+        'outline-variant': '#272220',
+        'success': '#10B981',
+        'on-success': '#041E15',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1300',
+        'error': '#FF5449',
+        'on-error': '#2D0002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '68px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'carousel-shift': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'carousel-shift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'carousel-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .glass-box {
+      background: linear-gradient(
+        135deg,
+        rgba(31, 27, 25, 0.78) 0%,
+        rgba(15, 13, 12, 0.68) 100%
+      );
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid rgba(248, 188, 99, 0.18);
+      box-shadow:
+        0 14px 36px -10px rgba(15, 13, 12, 0.68),
+        inset 0 1px 0 rgba(249, 239, 235, 0.2),
+        inset 0 -1px 0 rgba(60, 221, 199, 0.08);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glass-box { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] overflow-x-hidden relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 3D Spatial Waveform Background -->
+  <canvas id="order-bg-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none" aria-hidden="true"></canvas>
+
+  <!-- A. Sticky Glass Header (Shell Parity with PersianHomepage) -->
+  <header class="sticky top-0 z-40 w-full bg-surface/80 backdrop-blur-md border-b border-outline">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-xl min-w-0">
+        <a href="../persian-homepage/PersianHomepage.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent rounded-md">
+          <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">graphic_eq</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-none">Persian AI Muzic</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent mt-1">موسیقی فراتر از تصور</span>
+          </div>
+        </a>
+
+        <nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../persian-homepage/PersianHomepage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">صفحه اصلی</a>
+          <a href="../music-search/MusicSearch.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">کتابخانه موسیقی</a>
+          <a href="../persian-homepage/PersianHomepage.html#categories" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">دسته‌بندی‌ها</a>
+          <a href="../persian-homepage/PersianHomepage.html#carousel" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">آلبوم‌های هوش مصنوعی</a>
+          <a href="../persian-homepage/PersianHomepage.html#creators" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">خالقان اثر</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-cyan-accent transition-colors duration-state-change" aria-current="page">سفارش موسیقی اختصاصی</a>
+          <a href="#footer" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">درباره ما</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <div class="flex items-center rounded-full glass-box border border-outline p-1" role="group" aria-label="تغییر زبان">
+          <button type="button" class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm">FA</button>
+          <button type="button" class="px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">EN</button>
+        </div>
+
+        <a href="../music-search/MusicSearch.html" aria-label="جستجو" class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-box border border-outline text-on-surface hover:border-cyan-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+        </a>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="علاقه‌مندی‌ها" class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-box border border-outline text-on-surface hover:border-primary-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+        </button>
+
+        <button type="button" aria-label="سبد خرید" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full glass-box border border-outline text-on-surface hover:border-cyan-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span id="cart-badge" data-design-text-token="mono-sm" class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-cyan-accent text-on-cyan-accent font-mono text-mono-sm flex items-center justify-center">۲</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="حساب کاربری" class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-box border border-outline text-on-surface hover:border-soft-violet transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+
+    <!-- Page Title -->
+    <section aria-label="معرفی سفارش اختصاصی" class="flex flex-col gap-gutter-xs">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-accent">استودیو تولید اختصاصی هوش مصنوعی</span>
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">سفارش ساخت موسیقی اختصاصی</h1>
+      <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+        داستان، حس‌وحال، سازبندی و زبان دلخواهتان را انتخاب کنید تا قطعه منحصربه‌فرد شما با کیفیت استودیویی و مالکیت کامل ساخته شود.
+      </p>
+    </section>
+
+    <!-- 2-Column Configurator & Live Summary -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Main Configurator Form -->
+      <form id="custom-order-form" onsubmit="submitOrder(event)" class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+        <!-- Step 1: Project Use Case -->
+        <section class="glass-box rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-mono text-mono-md flex items-center justify-center shrink-0">۱</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">کاربرد و هدف پروژه</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" id="usecase-grid">
+            <button type="button" data-usecase="تیزر تبلیغاتی و برند" data-price="950000" onclick="selectUseCase(this)" class="usecase-btn rounded-xl bg-primary/20 border border-cyan-accent p-gutter-md text-right flex items-start gap-gutter-md transition-colors">
+              <span class="material-symbols-outlined text-headline-md text-cyan-accent shrink-0" aria-hidden="true">campaign</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface">تیزر تبلیغاتی و برند</span>
+                <span class="font-body text-body-md text-on-surface-variant">موسیقی امضا و هویت صوتی اختصاصی</span>
+              </div>
+            </button>
+
+            <button type="button" data-usecase="مراسم و لحظه خاص" data-price="850000" onclick="selectUseCase(this)" class="usecase-btn rounded-xl bg-surface-container-low border border-outline p-gutter-md text-right flex items-start gap-gutter-md hover:border-soft-violet transition-colors">
+              <span class="material-symbols-outlined text-headline-md text-soft-violet shrink-0" aria-hidden="true">celebration</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface">مراسم و لحظه خاص</span>
+                <span class="font-body text-body-md text-on-surface-variant">عروسی، سالگرد، تولد و هدیه ماندگار</span>
+              </div>
+            </button>
+
+            <button type="button" data-usecase="بازی، پادکست و یوتیوب" data-price="780000" onclick="selectUseCase(this)" class="usecase-btn rounded-xl bg-surface-container-low border border-outline p-gutter-md text-right flex items-start gap-gutter-md hover:border-soft-violet transition-colors">
+              <span class="material-symbols-outlined text-headline-md text-primary-accent shrink-0" aria-hidden="true">sports_esports</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface">بازی، پادکست و یوتیوب</span>
+                <span class="font-body text-body-md text-on-surface-variant">لوپ‌شونده بدون کپی‌رایت با ترک‌های جدا</span>
+              </div>
+            </button>
+
+            <button type="button" data-usecase="موسیقی متن فیلم" data-price="1200000" onclick="selectUseCase(this)" class="usecase-btn rounded-xl bg-surface-container-low border border-outline p-gutter-md text-right flex items-start gap-gutter-md hover:border-soft-violet transition-colors">
+              <span class="material-symbols-outlined text-headline-md text-cyan-accent shrink-0" aria-hidden="true">movie</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface">موسیقی متن فیلم</span>
+                <span class="font-body text-body-md text-on-surface-variant">ارکسترال سینمایی هماهنگ با سکانس</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 2: Genre, Mood & Vocal -->
+        <section class="glass-box rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-mono text-mono-md flex items-center justify-center shrink-0">۲</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">سبک، حس‌وحال و وکال</h2>
+          </div>
+
+          <!-- Genre -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">سبک موسیقی</span>
+            <div class="flex flex-wrap gap-gutter-xs" id="order-genre-group">
+              <button type="button" onclick="selectChip(this, &#39;genre&#39;)" data-val="سینمایی ارکسترال" class="genre-chip px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">سینمایی ارکسترال</button>
+              <button type="button" onclick="selectChip(this, &#39;genre&#39;)" data-val="پاپ مدرن" class="genre-chip px-4 py-2 rounded-full bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">پاپ مدرن</button>
+              <button type="button" onclick="selectChip(this, &#39;genre&#39;)" data-val="الکترونیک و سایبرپانک" class="genre-chip px-4 py-2 rounded-full bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">الکترونیک و سایبرپانک</button>
+              <button type="button" onclick="selectChip(this, &#39;genre&#39;)" data-val="تلفیقی سنتی ایرانی" class="genre-chip px-4 py-2 rounded-full bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">تلفیقی سنتی ایرانی</button>
+              <button type="button" onclick="selectChip(this, &#39;genre&#39;)" data-val="امبینت و آرامش‌بخش" class="genre-chip px-4 py-2 rounded-full bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">امبینت و آرامش‌بخش</button>
+            </div>
+          </div>
+
+          <!-- Mood -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">حس‌وحال اصلی</span>
+            <div class="flex flex-wrap gap-gutter-xs" id="order-mood-group">
+              <button type="button" onclick="selectChip(this, &#39;mood&#39;)" data-val="حماسی و انگیزشی" class="mood-chip px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">حماسی و انگیزشی</button>
+              <button type="button" onclick="selectChip(this, &#39;mood&#39;)" data-val="عاشقانه و لطیف" class="mood-chip px-4 py-2 rounded-full bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">عاشقانه و لطیف</button>
+              <button type="button" onclick="selectChip(this, &#39;mood&#39;)" data-val="پرانرژی و مدرن" class="mood-chip px-4 py-2 rounded-full bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">پرانرژی و مدرن</button>
+              <button type="button" onclick="selectChip(this, &#39;mood&#39;)" data-val="نوستالژیک" class="mood-chip px-4 py-2 rounded-full bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm">نوستالژیک</button>
+            </div>
+          </div>
+
+          <!-- Vocal -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">نوع صدا و خواننده</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm" id="order-vocal-group">
+              <button type="button" onclick="selectVocal(this)" data-val="بی‌کلام (Instrumental)" data-extra="0" class="vocal-chip px-gutter-md py-3 rounded-lg bg-primary/20 border border-cyan-accent text-on-surface font-label text-label-sm text-center">بی‌کلام (Instrumental)</button>
+              <button type="button" onclick="selectVocal(this)" data-val="با صدای فارسی (AI Vocal)" data-extra="250000" class="vocal-chip px-gutter-md py-3 rounded-lg bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm text-center">با صدای فارسی (+۲۵۰ هزار)</button>
+              <button type="button" onclick="selectVocal(this)" data-val="با صدای انگلیسی" data-extra="250000" class="vocal-chip px-gutter-md py-3 rounded-lg bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm text-center">با صدای انگلیسی (+۲۵۰ هزار)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 3: Duration, Delivery & Idea Description -->
+        <section class="glass-box rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-mono text-mono-md flex items-center justify-center shrink-0">۳</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">مدت زمان، زمان تحویل و شرح ایده</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="duration-select" class="font-label text-label-lg text-on-surface">مدت زمان قطعه</label>
+              <select id="duration-select" onchange="updateSummary()" class="rounded-lg bg-surface-container-low border border-outline px-gutter-md py-3 text-body-md text-on-surface focus:border-cyan-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+                <option value="۶۰ ثانیه" data-extra="0">۶۰ ثانیه (استاندارد تیزر)</option>
+                <option value="۲ تا ۳ دقیقه" data-extra="200000">۲ تا ۳ دقیقه (+۲۰۰,۰۰۰ تومان)</option>
+                <option value="۴+ دقیقه" data-extra="400000">۴+ دقیقه کامل (+۴۰۰,۰۰۰ تومان)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="delivery-select" class="font-label text-label-lg text-on-surface">سرعت تحویل</label>
+              <select id="delivery-select" onchange="updateSummary()" class="rounded-lg bg-surface-container-low border border-outline px-gutter-md py-3 text-body-md text-on-surface focus:border-cyan-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+                <option value="۷۲ ساعت (استاندارد)" data-extra="0">تحویل استاندارد (۷۲ ساعت)</option>
+                <option value="۲۴ ساعت (فوری)" data-extra="300000">تحویل فوری استودیویی (۲۴ ساعت · +۳۰۰,۰۰۰ تومان)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="order-notes" class="font-label text-label-lg text-on-surface">توضیحات ایده، شعر یا لینک مرجع</label>
+            <textarea id="order-notes" rows="4" placeholder="برای مثال: یک موسیقی حماسی با شروع آرام پیانو و اوج ارکسترال برای معرفی برند فناوری..." class="rounded-lg bg-surface-container-low border border-outline p-gutter-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-cyan-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent"></textarea>
+          </div>
+        </section>
+      </form>
+
+      <!-- Sticky Order Summary Card -->
+      <aside aria-label="خلاصه سفارش و قیمت" class="lg:col-span-4 glass-box rounded-xl overflow-hidden flex flex-col">
+        <div class="w-full h-48 overflow-hidden bg-surface-container-high relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZMGe_8K-UWBFEq-nyJB9zUUZbX1aHus2tzK_8Bv3R80GsEZbeA4kdbkE6kgUIXb0ZN6q9243kbThhR7_UE5J1kmk_GPb9tBWnsdmpMOBOz86sv6xi2_64atbIjIIfN-jbg0IQS0HGOV6hkxSy8j5YQ2JHJ0DlKehuxKYS2MX77nN5e4bkit7XFL2qHIbkIakcLL6gAk_HNEYEjld0avMO6_PBScvnPJ_KxYP8KfSgiaEULhYfYw" alt="میکروفون استودیویی سه‌بعدی" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+          <span data-design-text-token="label-sm" class="absolute bottom-3 right-4 px-3 py-1 rounded-full bg-surface/85 border border-cyan-accent/40 text-cyan-accent font-label text-label-sm">خلاصه سفارش اختصاصی</span>
+        </div>
+
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-on-surface-variant">کاربرد:</span>
+              <span id="sum-usecase" class="font-label text-label-lg text-on-surface">تیزر تبلیغاتی و برند</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-on-surface-variant">سبک:</span>
+              <span id="sum-genre" class="font-label text-label-lg text-on-surface">سینمایی ارکسترال</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-on-surface-variant">حس‌وحال:</span>
+              <span id="sum-mood" class="font-label text-label-lg text-on-surface">حماسی و انگیزشی</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-on-surface-variant">وکال:</span>
+              <span id="sum-vocal" class="font-label text-label-lg text-on-surface">بی‌کلام (Instrumental)</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-on-surface-variant">مدت و تحویل:</span>
+              <span id="sum-time" class="font-label text-label-sm text-cyan-accent">۶۰ ثانیه · ۷۲ ساعت</span>
+            </div>
+          </div>
+
+          <!-- Guarantees -->
+          <ul class="flex flex-col gap-gutter-xs text-on-surface-variant font-body text-body-md">
+            <li class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-cyan-accent" aria-hidden="true">verified</span>
+              <span>مالکیت ۱۰۰٪ تجاری بدون کپی‌رایت</span>
+            </li>
+            <li class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-cyan-accent" aria-hidden="true">high_quality</span>
+              <span>خروجی WAV 24-bit + ترک‌های Stems</span>
+            </li>
+            <li class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-cyan-accent" aria-hidden="true">autorenew</span>
+              <span>۲ مرحله بازبینی و ویرایش رایگان</span>
+            </li>
+          </ul>
+
+          <!-- Total Price & Submit -->
+          <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between">
+              <span class="font-title text-title-md text-on-surface">مبلغ نهایی سفارش:</span>
+              <span id="sum-price" class="font-headline text-headline-md text-soft-violet">۹۵۰,۰۰۰ تومان</span>
+            </div>
+
+            <button type="submit" form="custom-order-form" class="w-full py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent hover:text-on-primary-accent transition-colors flex items-center justify-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span>ثبت سفارش و انتقال به پرداخت</span>
+            </button>
+
+            <p id="order-status" class="hidden font-label text-label-sm text-cyan-accent text-center"></p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- N. Footer (Shell Parity with PersianHomepage) -->
+  <footer id="footer" class="relative z-10 bg-surface/65 backdrop-blur-md border-t border-outline py-section mt-section">
+    <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Persian AI Muzic</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          مارکت‌پلیس تخصصی کشف، خرید و سفارش موسیقی‌های ساخته‌شده با هوش مصنوعی با مجوز رسمی تجاری.
+        </p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-2">دسترسی سریع</h3>
+        <a href="../persian-homepage/PersianHomepage.html#carousel" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">آلبوم‌های برگزیده</a>
+        <a href="../music-search/MusicSearch.html" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">کتابخانه موسیقی</a>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">سفارش اختصاصی</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-2">راهنما و پشتیبانی</h3>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">راهنمای خرید و دانلود</a>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">شرایط و مجوزهای استفاده</a>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-cyan-accent">حریم خصوصی</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-2">ارتباط با ما</h3>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">hello@persianaimuzic.ir</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-2">© ۱۴۰۵ Persian AI Muzic. تمامی حقوق محفوظ است.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const state = {
+      useCase: "تیزر تبلیغاتی و برند",
+      basePrice: 950000,
+      genre: "سینمایی ارکسترال",
+      mood: "حماسی و انگیزشی",
+      vocal: "بی‌کلام (Instrumental)",
+      vocalExtra: 0
+    };
+
+    function selectUseCase(btn) {
+      document.querySelectorAll(".usecase-btn").forEach((el) => {
+        el.className = "usecase-btn rounded-xl bg-surface-container-low border border-outline p-gutter-md text-right flex items-start gap-gutter-md hover:border-soft-violet transition-colors";
+      });
+      btn.className = "usecase-btn rounded-xl bg-primary/20 border border-cyan-accent p-gutter-md text-right flex items-start gap-gutter-md transition-colors";
+      state.useCase = btn.dataset.usecase;
+      state.basePrice = Number(btn.dataset.price);
+      updateSummary();
+    }
+
+    function selectChip(btn, type) {
+      const cls = type === "genre" ? ".genre-chip" : ".mood-chip";
+      document.querySelectorAll(cls).forEach((el) => {
+        el.className = `${type}-chip px-4 py-2 rounded-full bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm`;
+      });
+      btn.className = `${type}-chip px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm`;
+      state[type] = btn.dataset.val;
+      updateSummary();
+    }
+
+    function selectVocal(btn) {
+      document.querySelectorAll(".vocal-chip").forEach((el) => {
+        el.className = "vocal-chip px-gutter-md py-3 rounded-lg bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm text-center";
+      });
+      btn.className = "vocal-chip px-gutter-md py-3 rounded-lg bg-primary/20 border border-cyan-accent text-on-surface font-label text-label-sm text-center";
+      state.vocal = btn.dataset.val;
+      state.vocalExtra = Number(btn.dataset.extra);
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const durSel = document.getElementById("duration-select");
+      const delSel = document.getElementById("delivery-select");
+      const durOpt = durSel.options[durSel.selectedIndex];
+      const delOpt = delSel.options[delSel.selectedIndex];
+
+      const total = state.basePrice + state.vocalExtra + Number(durOpt.dataset.extra) + Number(delOpt.dataset.extra);
+
+      document.getElementById("sum-usecase").textContent = state.useCase;
+      document.getElementById("sum-genre").textContent = state.genre;
+      document.getElementById("sum-mood").textContent = state.mood;
+      document.getElementById("sum-vocal").textContent = state.vocal;
+      document.getElementById("sum-time").textContent = `${durOpt.value} · ${delOpt.value}`;
+      document.getElementById("sum-price").textContent = `${total.toLocaleString("fa-IR")} تومان`;
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const status = document.getElementById("order-status");
+      status.textContent = `سفارش «${state.useCase}» با موفقیت در صف استودیو ثبت شد.`;
+      status.classList.remove("hidden");
+    }
+
+    updateSummary();
+
+    // Subtle 3D Spatial Waveform Background
+    (function initOrderBg() {
+      if (typeof THREE === "undefined") return;
+      try {
+        const canvas = document.getElementById("order-bg-canvas");
+        if (!canvas) return;
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0F0D0C, 0.06);
+        const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 10);
+
+        const waveConfigs = [
+          { color: 0x3CDDC7, y: 1.6, z: -2.0, amp: 0.7, freq: 1.2, speed: 1.3, opacity: 0.45 },
+          { color: 0xFD5835, y: 0.0, z: -3.5, amp: 0.9, freq: 0.95, speed: 1.0, opacity: 0.42 },
+          { color: 0xF8BC63, y: -1.6, z: -5.0, amp: 0.65, freq: 1.4, speed: 1.5, opacity: 0.38 }
+        ];
+        const pts = 100;
+        const waves = waveConfigs.map((cfg) => {
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pts * 3), 3));
+          const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: cfg.opacity }));
+          line.position.set(0, cfg.y, cfg.z);
+          scene.add(line);
+          return { geo, cfg };
+        });
+
+        window.addEventListener("resize", () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+          waves.forEach(({ geo, cfg }) => {
+            const attr = geo.attributes.position;
+            for (let i = 0; i < pts; i++) {
+              const x = (i / pts - 0.5) * 22;
+              const y = Math.sin(x * cfg.freq + t * cfg.speed) * cfg.amp * Math.cos(x * 0.25);
+              const z = Math.cos(x * 0.8 - t * 0.8) * 0.5;
+              attr.setXYZ(i, x, y, z);
+            }
+            attr.needsUpdate = true;
+          });
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

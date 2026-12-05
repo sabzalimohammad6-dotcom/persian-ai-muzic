@@ -1,0 +1,6 @@
+{
+  "name": "Persian AI Muzic",
+  "description": "اولین مارکت‌پلیس سه‌بعدی کشف، خرید و سفارش موسیقی‌های ساخته‌شده با هوش مصنوعی با مجوز رسمی تجاری.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
